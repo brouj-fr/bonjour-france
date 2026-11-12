@@ -1,0 +1,45 @@
+.flexbtn{background:#2f6b4f!important;color:#fff!important}
+#flex{position:fixed;inset:0;z-index:60;background:#f6efe4;overflow:auto;direction:rtl;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#222}
+#flex [lang=fr],#flex .lat{font-family:"Times New Roman",Times,serif}
+#flex .fbar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#2a1a0e;color:#fff}
+#flex .fbar b{margin-inline-end:auto;font-size:16px}
+#flex button{font:inherit;cursor:pointer;border:0;border-radius:18px;padding:7px 14px;background:#c96f93;color:#fff}
+#flex .fbar button{background:#ffffff26}
+#flex .wrap{max-width:980px;margin:0 auto;padding:14px}
+#flex h2{color:#7a2949;margin:.4em 0}#flex h3{color:#2f6b4f;margin:.6em 0 .3em}
+#flex .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#flex .tile{background:#fff;border-radius:12px;box-shadow:0 2px 8px #0002;overflow:hidden;cursor:pointer;text-align:start;padding:0;color:#222}
+#flex .tile .tt{padding:8px 10px;font-weight:700}#flex .tile .ts{padding:0 10px 10px;font-size:13px;color:#666}
+#flex .ph{display:block;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#e8c9a8,#c98f6c);overflow:hidden}
+#flex .ph.sq{aspect-ratio:1/1}#flex .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#flex .grp{margin:18px 0 6px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:18px}
+#flex .box{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 5px #0001;line-height:1.8}
+#flex .tl{display:flex;gap:6px;flex-wrap:wrap}#flex .tl div{flex:1 1 150px;background:#fbe9f0;border-radius:10px;padding:8px}
+#flex .tl .m{font-weight:700;color:#7a2949}
+#flex .clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#flex .clue{background:#fff;border-radius:12px;box-shadow:0 2px 6px #0002;overflow:hidden}
+#flex .clue .hd{padding:14px;background:#1f2a44;color:#fff;font-weight:700;cursor:pointer;text-align:center}
+#flex .clue .bd{padding:10px}#flex .hide{display:none!important}
+#flex .sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#flex .vote{background:#fff;color:#1f2a44;border:2px solid #1f2a44}#flex .vote.on{background:#1f2a44;color:#fff}
+#flex .opt{display:block;width:100%;margin:5px 0;background:#fff;color:#222;border:2px solid #c96f93;text-align:start}
+#flex .opt.ok{background:#2f6b4f;color:#fff;border-color:#2f6b4f}#flex .opt.no{background:#9b2335;color:#fff;border-color:#9b2335}
+#flex .fb{font-weight:700;margin-top:4px}#flex .alt{background:#2f6b4f}
+#flex .slist button{display:block;width:100%;margin:4px 0;text-align:start;background:#fff;color:#222;box-shadow:0 1px 4px #0002}
+#flex .slist button.on{background:#7a2949;color:#fff}
+#flex .story p{margin:.5em 0}
+@media(max-width:600px){#flex .wrap{padding:8px}#flex .grid{grid-template-columns:1fr 1fr}#flex .tile .ts{display:none}}
+#flex .sgrid{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:12px}@media(max-width:600px){#flex .sgrid{grid-template-columns:1fr}}
+#flex .story .ph{max-height:300px}
+
+#flex{top:0;right:0;bottom:0;left:0;}
+#flex, #flex button, #flex .box, #flex .tile, #flex .tt, #flex .ts, #flex .grp, #flex .fbar{
+  font-family:"LVAr","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+#flex [lang=fr], #flex .lat{
+  font-family:"LVFr","Times New Roman",Times,serif;
+}
+#flex .tile, #flex .clue .hd, #flex .opt, #flex .vote, #flex button{
+  min-height:44px;
+}
+#flex .ph img{pointer-events:none;}

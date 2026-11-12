@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="fr"><head><meta name="format-detection" content="telephone=no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation – À l'hôtel</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:#fdf3ea;color:#3a2230}
+#sim{max-width:1100px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top h2{margin:0;font-size:26px;color:#7a2949;flex:1}
+.stars{font-size:24px;font-weight:700;color:#c98a00;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.btn{font:inherit;font-size:20px;border:0;border-radius:14px;padding:10px 16px;background:#7a2949;color:#fff;cursor:pointer;min-height:48px;touch-action:manipulation}
+.btn.alt{background:#fff;color:#7a2949;border:2px solid #7a2949}
+.stage{position:relative;width:min(100%,calc(64vh*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #7a294933;background:#000}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.hot{position:absolute;transform:translate(-50%,-50%);background:#fffc;border:3px solid #c96f93;border-radius:30px;padding:8px 16px;font-size:20px;font-weight:700;color:#7a2949;cursor:pointer;animation:pulse 1.6s infinite;min-height:48px;white-space:nowrap}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #c96f9344}}
+.bub{position:absolute;max-width:46%;background:#fff;border:3px solid #3a2230;border-radius:22px;padding:12px 16px;font-size:24px;line-height:1.3;box-shadow:3px 4px 0 #3a2230;animation:pop .3s}
+.bub:after{content:"";position:absolute;bottom:-18px;left:30px;border:10px solid transparent;border-top:12px solid #3a2230}
+.bub.me{background:#fff4d6}
+.bub .who{display:block;font-size:15px;color:#c96f93;font-weight:700}
+.bub .ar{display:none;font-size:18px;color:#555;direction:rtl;margin-top:4px}
+body.hints .bub .ar,body.hints .ch .ar{display:block}
+.bub .rep{border:0;background:#f1dde6;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;margin-left:6px;vertical-align:middle}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.panel{margin-top:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #0001;min-height:90px}
+.panel .q{font-size:20px;margin:0 0 8px;color:#7a2949;font-weight:700}
+.chs{display:grid;gap:10px}
+.ch{font:inherit;font-size:24px;text-align:left;border:3px solid #e6c7d4;background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px}
+.ch .ar{display:none;font-size:17px;color:#666;direction:rtl}
+.ch.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.ch.ok{border-color:#3a9a6a;background:#e6f6ec}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{font-size:20px;margin-top:8px;min-height:28px}
+.menu{position:absolute;left:31%;top:2%;width:16%;background:#2e3b34;border:6px solid #7a5034;border-radius:8px;color:#fff;padding:6px;font-family:Georgia;cursor:pointer}
+.menu b{display:block;text-align:center;font-size:clamp(12px,1.8vw,20px)}
+.menu div{font-size:clamp(10px,1.3vw,15px)}
+#menuPop{position:absolute;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:5}
+#menuPop .card{background:#2e3b34;color:#fff;border:8px solid #7a5034;border-radius:14px;padding:14px;width:min(92%,620px);font-family:Georgia}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:#fff;color:#3a2230;border-radius:12px;padding:6px;text-align:center;cursor:pointer;border:3px solid transparent;font-size:18px}
+.item img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.item.on{border-color:#f2c94c}
+#end{position:absolute;inset:0;background:#fff8f0ee;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;padding:20px}
+#end h3{font-size:40px;margin:6px;color:#7a2949}#end .big{font-size:52px;color:#c98a00}
+.ahmad{position:absolute}
+
+.bill{position:absolute;left:66%;top:14%;width:20%;background:#fffdf5;border:2px solid #c9b6a6;border-radius:6px;padding:8px;font-family:Georgia;transform:rotate(-6deg);box-shadow:2px 3px 8px #0003;font-size:clamp(12px,1.6vw,20px);text-align:center}
+.bill .tot{font-size:clamp(18px,2.6vw,32px);font-weight:700;color:#7a2949}
+.money{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.money button{border:0;background:none;padding:2px;cursor:pointer;touch-action:manipulation}
+.money svg{display:block}
+.tray{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center;justify-content:center;background:#fbeee4;border-radius:12px;padding:4px;margin:6px 0}
+.tray svg{width:44px;height:auto}
+.payrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:24px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick button{font:inherit;font-size:20px;background:#fff;border:3px solid #e6c7d4;border-radius:16px;padding:6px;cursor:pointer}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.pick button.ok{border-color:#3a9a6a;background:#e6f6ec}.pick button.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.basket{font-size:20px;margin:6px 0;color:#2f6b55;font-weight:700}
+.pp{width:190px;height:260px;border-radius:10px;background:linear-gradient(135deg,#14213d,#1d2b50);border:3px solid #0b1430;color:#d9b45a;display:flex;flex-direction:column;align-items:center;justify-content:space-around;font-family:Georgia;cursor:pointer;box-shadow:4px 6px 0 #0003;margin:0 auto;padding:10px}
+.pp .t{font-size:15px;text-align:center;letter-spacing:1px}
+.ppin{display:none;background:#f6f1e1;border:2px solid #14213d;border-radius:10px;padding:12px;font-family:Georgia;font-size:20px;max-width:420px;margin:6px auto;color:#14213d}
+.clocks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.clocks button{background:#fff;border:3px solid #e6c7d4;border-radius:16px;padding:8px;cursor:pointer;font:inherit;font-size:20px}
+.clocks button.ok{border-color:#3a9a6a;background:#e6f6ec}.clocks button.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.keyc{position:absolute;left:40%;top:56%;font-size:20px}
+</style></head><body>
+<div id="sim">
+<div class="top"><h2>🏨 À l'hôtel – simulation</h2><span class="stars" id="score">★ 0</span>
+<button class="btn alt" id="hintBtn">عربي ؟</button><button class="btn alt" id="restartTop">Rejouer</button></div>
+<div class="stage" id="stage"><img class="bg" id="bg" alt=""><div id="layer"></div>
+<div id="end"><h3>Bravo !</h3><div class="big" id="endStars"></div><p id="endTxt" style="font-size:24px"></p><p style="font-size:20px;direction:rtl">أحسنت! أكملت المحادثة في الفندق ووصلت إلى غرفتك.</p><div style="display:flex;gap:10px"><button class="btn alt" id="listen">🔊 Écouter le dialogue</button><button class="btn" id="replay">Rejouer</button></div></div>
+</div><div class="panel" id="panel"></div></div>
+<script>
+const IMG={"street": "i0.webp", "reception": "i1.webp", "room": "i2.webp", "c_simple": "i3.webp", "c_double": "i4.webp"};
+const DLG=[["Ahmad", "Bonjour, j'ai une réservation pour deux nuits.", "مرحبًا، لديّ حجز لليلتين."], ["Le réceptionniste", "Très bien. À quel nom ?", "جيد جدًا. باسم من؟"], ["Ahmad", "Au nom de Noura Khaled.", "باسم نورة خالد."], ["Le réceptionniste", "Oui, une chambre double.", "نعم، غرفة مزدوجة."], ["Ahmad", "Est-ce que le petit déjeuner est inclus ?", "هل الفطور مشمول؟"], ["Le réceptionniste", "Oui, il est servi de 7h à 10h.", "نعم، يُقدَّم من السابعة إلى العاشرة."], ["Ahmad", "Parfait, merci. À quelle heure est le check-out ?", "ممتاز، شكرًا. في أي ساعة المغادرة؟"], ["Le réceptionniste", "À midi.", "عند الظهر."], ["Ahmad", "Très bien. Bonne journée !", "جيد جدًا. يومًا سعيدًا!"]]; // original Leçon 5 dialogue [speaker, fr, ar], order kept
+const L=i=>({who:DLG[i][0],fr:DLG[i][1],ar:DLG[i][2]});
+// bubble anchors (left%, top%, maxWidth%) kept clear of the receptionist's face (≈52-72% x, 4-34% y)
+const POS={reception:{w:[3,4,40],me:[3,58,46]},room:{w:[40,4,40],me:[40,62,46]}};
+const STEPS=[
+ {type:'choice',pre:null,q:"Tu arrives à la réception. Tu dis…",qa:"وصلت إلى الاستقبال. ماذا تقول؟",ok:0,bad:[6,8]},
+ {type:'passport',pre:1,q:"La réceptionniste demande : « À quel nom ? » Ouvre ton passeport, puis réponds.",qa:"تسأل: باسم من؟ افتح جواز السفر ثم أجب.",ok:2,bad:[0,4]},
+ {type:'room',pre:3,q:"« Oui, une chambre double. » Touche l'image de ta chambre.",qa:"اضغط على صورة الغرفة المزدوجة.",want:'double'},
+ {type:'choice',pre:null,q:"Tu veux savoir pour le petit déjeuner. Tu demandes…",qa:"تريد أن تعرف عن الفطور. ماذا تسأل؟",ok:4,bad:[6,2]},
+ {type:'clock',pre:5,q:"Le petit déjeuner est servi de quelle heure à quelle heure ? Touche la bonne réponse.",qa:"من أي ساعة إلى أي ساعة يُقدَّم الفطور؟",opts:[[7,10],[10,12],[7,12]],ok:0},
+ {type:'choice',pre:null,q:"Maintenant, tu demandes l'heure du check-out…",qa:"الآن اسأل عن موعد المغادرة…",ok:6,bad:[4,0]},
+ {type:'clock',pre:7,q:"« À midi. » Touche l'horloge du check-out.",qa:"اضغط على الساعة التي تشير إلى الظهر.",opts:[[10],[12],[7]],ok:1},
+ {type:'choice',pre:null,q:"La réceptionniste te donne la clé. Tu dis au revoir…",qa:"تعطيك الموظفة المفتاح. ودّعها…",ok:8,bad:[0,2],key:1}
+];
+let st,score,tries,hints=false,cur=null,busy=0;
+const $=id=>document.getElementById(id),lay=$('layer'),panel=$('panel');
+function pickVoice(){}
+
+function say(t,who){try{if(parent&&parent!==window&&typeof parent.simSay==='function'){parent.simSay(t,who);return;}if(window.simSay){window.simSay(t,who);return;}}catch(e){}}function pickVoice(){}
+function bg(k){cur=k;$('bg').src=IMG[k]}
+function clear(){lay.innerHTML=''}
+function bubble(line,me){const p=POS[cur]?POS[cur][me?'me':'w']:[3,4,40];const b=document.createElement('div');b.className='bub'+(me?' me':'');b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.style.maxWidth=p[2]+'%';
+ b.innerHTML=`<span class="who">${me?'Toi (Noura)':'La réceptionniste'}</span>${line.fr} <button class="rep" aria-label="réécouter">🔊</button><span class="ar">${line.ar}</span>`;
+ b.querySelector('.rep').onclick=e=>{e.stopPropagation();say(line.fr,line.who||who)};lay.appendChild(b);say(line.fr,line.who||who);return b}
+function hot(txt,x,y,fn){const h=document.createElement('button');h.className='hot';h.textContent=txt;h.style.left=x+'%';h.style.top=y+'%';h.onclick=fn;lay.appendChild(h);return h}
+function setScore(){$('score').textContent='★ '+score}
+function info(h){panel.innerHTML=h}
+function head(s){return `<p class="q">${s.q}<span style="display:block;direction:rtl;color:#777;font-size:17px">${hints?s.qa:''}</span></p>`}
+function gain(){const p=tries===0?3:tries===1?2:1;score+=p;setScore();return p}
+function presque(extra){tries++;$('fb').innerHTML='🙂 Presque ! Essaie encore. '+(extra||'')+'<span style="direction:rtl;display:inline-block">حاول مرة أخرى</span>'}
+function start(){st=0;score=0;setScore();$('end').style.display='none';try{if(parent&&parent.simStop)parent.simStop()}catch(e){};street()}
+function street(){bg('street');clear();info(`<p class="q">Tu arrives à Paris avec ta valise. Tu joues le rôle de Noura : tu as une réservation à l'hôtel.</p><p class="q" style="direction:rtl;color:#555">وصلت إلى باريس مع حقيبتك. تؤدي دور نورة ولديك حجز في الفندق. اضغط على الباب للدخول.</p>`);
+ hot('🚪 Entrer dans l\'hôtel',68,80,reception)}
+function reception(){bg('reception');clear();info('<p class="q">Touche la sonnette pour appeler la réceptionniste. <span style="direction:rtl;display:inline-block">اضغط على الجرس.</span></p>');
+ hot('🛎️ Sonner',49,92,()=>{say('Bonjour');ask()})}
+function ask(){const s=STEPS[st];tries=0;clear();if(s.pre!=null)bubble(L(s.pre),false);
+ ({choice:choiceStep,passport:passStep,room:roomStep,clock:clockStep})[s.type](s)}
+function choices(s){const o=[s.ok,...s.bad].sort(()=>Math.random()-.5);
+ return `<div class="chs">${o.map(i=>`<button class="ch" data-i="${i}">${DLG[i][1]}<span class="ar">${DLG[i][2]}</span></button>`).join('')}</div>`}
+function bindChoices(s){panel.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(b.disabled)return;const i=+b.dataset.i;
+ if(i!==s.ok){b.classList.add('bad');b.disabled=true;presque();return}
+ b.classList.add('ok');panel.querySelectorAll('.ch').forEach(x=>x.disabled=true);$('fb').textContent='✓ Très bien ! +'+gain()+' ★';
+ clear();bubble(L(s.ok),true);setTimeout(next,2600)})}
+function choiceStep(s){if(s.key){const k=document.createElement('div');k.className='hot keyc';k.style.animation='none';k.textContent='🔑 une clé';lay.appendChild(k)}
+ info(head(s)+choices(s)+'<div class="fb" id="fb"></div>');bindChoices(s)}
+function passStep(s){info(head(s)+`<button class="pp" id="pp" aria-label="passeport"><span class="t">دولة الكويت<br>STATE OF KUWAIT</span>
+<svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#d9b45a" stroke-width="4"/><path d="M50 18 L62 44 L88 46 L66 62 L74 88 L50 72 L26 88 L34 62 L12 46 L38 44Z" fill="none" stroke="#d9b45a" stroke-width="3"/><circle cx="50" cy="52" r="10" fill="#d9b45a"/></svg>
+<span class="t">جواز سفر<br>PASSPORT</span></button><div class="ppin" id="ppin"><b>Nom / Surname :</b> KHALED<br><b>Prénom / Given name :</b> NOURA<br><span style="direction:rtl;display:block">الاسم: نورة خالد</span></div><div id="chw"></div><div class="fb" id="fb"></div>`);
+ $('pp').onclick=()=>{$('pp').style.display='none';$('ppin').style.display='block';say('Noura Khaled');$('chw').innerHTML=choices(s);bindChoices(s)}}
+function roomStep(s){const o=[['simple','une chambre simple','غرفة مفردة'],['double','une chambre double','غرفة مزدوجة']];
+ info(head(s)+`<div class="pick" style="grid-template-columns:1fr 1fr">${o.map(v=>`<button data-k="${v[0]}"><img src="${IMG['c_'+v[0]]}" alt=""><div><b>${v[1]}</b></div><div style="direction:rtl;font-size:15px">${v[2]}</div></button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{if(b.disabled)return;say(b.querySelector('b').textContent);
+  if(b.dataset.k!==s.want){b.classList.add('bad');b.disabled=true;presque('Deux personnes → une chambre double. ');return}
+  b.classList.add('ok');panel.querySelectorAll('.pick button').forEach(x=>x.disabled=true);$('fb').textContent='✓ Très bien ! +'+gain()+' ★';setTimeout(next,1800)})}
+function clockSVG(h){const a=(h%12)*30*Math.PI/180;return `<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fffdf5" stroke="#5a3a20" stroke-width="6"/>${[...Array(12)].map((_,i)=>{const t=i*Math.PI/6;return `<line x1="${50+36*Math.sin(t)}" y1="${50-36*Math.cos(t)}" x2="${50+40*Math.sin(t)}" y2="${50-40*Math.cos(t)}" stroke="#333" stroke-width="3"/>`}).join('')}<line x1="50" y1="50" x2="${50+22*Math.sin(a)}" y2="${50-22*Math.cos(a)}" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="50" y2="16" stroke="#7a2949" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="4"/></svg>`}
+const HN=h=>h===12?'midi':h+'h';
+function clockStep(s){info(head(s)+`<div class="clocks">${s.opts.map((o,i)=>`<button data-i="${i}">${o.map(clockSVG).join(o.length>1?' → ':'')}<div><b>${o.length>1?'de '+HN(o[0])+' à '+HN(o[1]):HN(o[0])}</b></div></button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.clocks button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const i=+b.dataset.i;say(b.querySelector('b').textContent);
+  if(i!==s.ok){b.classList.add('bad');b.disabled=true;presque();return}
+  b.classList.add('ok');panel.querySelectorAll('.clocks button').forEach(x=>x.disabled=true);$('fb').textContent='✓ Très bien ! +'+gain()+' ★';setTimeout(next,1800)})}
+function next(){st++;if(st<STEPS.length)return ask();toRoom()}
+function toRoom(){clear();info('<p class="q">Prends l\'ascenseur et va à ta chambre. <span style="direction:rtl;display:inline-block">اذهب إلى غرفتك.</span></p>');
+ hot('🔑 Aller à la chambre',50,92,()=>{bg('room');clear();say('Une chambre double. Parfait !');info('<p class="q">Voilà ta chambre double ! <span style="direction:rtl;display:inline-block">ها هي غرفتك المزدوجة!</span></p>');finish()})}
+function finish(){setTimeout(()=>{const max=STEPS.length*3;$('endStars').textContent='★ '+score+' / '+max;$('endTxt').textContent=score>=max-2?'Excellent ! Tu parles comme à l\'hôtel à Paris !':'Bien joué ! Rejoue pour gagner toutes les étoiles.';$('end').style.display='flex'},1800)}
+let mt=null;$('listen').onclick=()=>{clearTimeout(mt);let k=0;const f=()=>{if(k>=DLG.length)return;const l=L(k);info(`<p class="q"><b>${l.who}</b> : ${l.fr}</p><p style="direction:rtl;font-size:18px">${l.ar}</p>`);say(l.fr,l.who);k++;mt=setTimeout(f,3200)};f()};
+$('replay').onclick=start;$('restartTop').onclick=start;
+$('hintBtn').onclick=()=>{hints=!hints;document.body.classList.toggle('hints',hints)};
+start();
+</script></body></html>

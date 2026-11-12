@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="fr"><head><meta name="format-detection" content="telephone=no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation – Visiter Paris</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:#fdf3ea;color:#3a2230}
+#sim{max-width:1100px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top h2{margin:0;font-size:24px;color:#7a2949;flex:1}
+.stars{font-size:24px;font-weight:700;color:#c98a00;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.btn{font:inherit;font-size:20px;border:0;border-radius:14px;padding:10px 16px;background:#7a2949;color:#fff;cursor:pointer;min-height:48px;touch-action:manipulation}
+.btn.alt{background:#fff;color:#7a2949;border:2px solid #7a2949}
+.stage{position:relative;width:min(100%,calc(62vh*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #7a294933;background:#fff}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#layer{position:absolute;inset:0}
+.hot{position:absolute;transform:translate(-50%,-50%);background:#fffe;border:3px solid #c96f93;border-radius:30px;padding:8px 16px;font:inherit;font-size:clamp(14px,1.9vw,20px);font-weight:700;color:#7a2949;cursor:pointer;animation:pulse 1.6s infinite;min-height:48px;white-space:nowrap;touch-action:manipulation}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #c96f9344}}
+.bub{position:absolute;bottom:3%;max-width:47%;background:#fff;border:3px solid #3a2230;border-radius:22px;padding:10px 14px;font-size:clamp(15px,2.1vw,23px);line-height:1.3;box-shadow:3px 4px 0 #3a2230;animation:pop .3s}
+.bub.l{left:2%}.bub.r{right:2%;background:#fff4d6}
+.bub:before{content:"";position:absolute;top:-20px;border:10px solid transparent;border-bottom:12px solid #3a2230}
+.bub.l:before{left:36px}.bub.r:before{right:36px}
+.bub .who{display:block;font-size:14px;color:#c96f93;font-weight:700}
+.ar{display:none;font-size:17px;color:#555;direction:rtl}
+body.hints .ar{display:block}
+.rep{border:0;background:#f1dde6;border-radius:50%;width:40px;height:40px;font-size:19px;cursor:pointer;margin-left:6px;vertical-align:middle}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.panel{margin-top:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #0001;min-height:90px}
+.q{font-size:20px;margin:0 0 8px;color:#7a2949;font-weight:700}
+.q .ar{font-weight:400}
+.chs{display:grid;gap:10px}
+.ch{font:inherit;font-size:22px;text-align:left;border:3px solid #e6c7d4;background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px;touch-action:manipulation;color:#3a2230}
+.ch.bad,.pick button.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.ch.ok,.pick button.ok{border-color:#3a9a6a;background:#e6f6ec}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{font-size:20px;margin-top:8px;min-height:28px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pick button{font:inherit;font-size:19px;background:#fff;border:3px solid #e6c7d4;border-radius:14px;padding:6px;cursor:pointer;touch-action:manipulation;color:#3a2230}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.mapitem{position:absolute;transform:translate(-50%,-50%);width:17%;background:#fff;border:3px solid #c96f93;border-radius:14px;padding:3px;cursor:pointer;font:inherit;font-size:clamp(11px,1.4vw,16px);color:#3a2230;touch-action:manipulation}
+.mapitem img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.mapitem.bad{border-color:#e07a5f;animation:shake .4s}.mapitem.ok{border-color:#3a9a6a;background:#e6f6ec}
+.money{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.money button{border:0;background:none;padding:2px;cursor:pointer;touch-action:manipulation}
+.tray{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center;justify-content:center;background:#fbeee4;border-radius:12px;padding:4px;margin:6px 0}
+.payrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:22px}
+.tag{position:absolute;top:3%;left:50%;transform:translateX(-50%);background:#7a2949;color:#fff;border-radius:20px;padding:6px 16px;font-size:clamp(14px,1.8vw,20px);font-weight:700;white-space:nowrap}
+#end{position:absolute;inset:0;background:#fff8f0ee;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;padding:20px}
+#end h3{font-size:38px;margin:6px;color:#7a2949}#end .big{font-size:50px;color:#c98a00}
+</style></head><body>
+<div id="sim">
+<div class="top"><h2>🗼 Leçon 10 · Simulation : Visiter Paris</h2><span class="stars" id="score">★ 0</span><button class="btn alt" id="hintBtn">ع مساعدة</button><button class="btn alt" id="restartTop">↺</button></div>
+<div class="stage" id="stage"><img class="bg" id="bg" alt=""><div id="layer"></div>
+<div id="end"><h3>Bravo ! 🎉</h3><div class="big" id="endStars"></div><p id="endTxt" style="font-size:22px"></p><p class="ar" style="display:block;font-size:20px">أحسنت! أنهيت المحاكاة.</p><button class="btn" id="replay">↺ Rejouer</button></div></div>
+<div class="panel" id="panel"></div>
+</div>
+<script>
+const IMG={"eiffel": "i0.webp", "louvre": "i1.webp", "magni": "i2.webp", "aime": "i3.webp", "adore": "i4.webp", "versailles": "i5.webp", "c_0": "i6.webp", "c_1": "i7.webp", "c_2": "i8.webp", "c_3": "i9.webp", "c_4": "i10.webp", "map": "i11.webp"};
+const DLG=[["Noura", "C'est la Tour Eiffel.", "هذا برج إيفل."], ["Ahmad", "C'est le musée du Louvre.", "هذا متحف اللوفر."], ["Noura", "C'est magnifique !", "إنه رائع!"], ["Ahmad", "J'aime Paris.", "أحب باريس."], ["Noura", "J'adore la Tour Eiffel.", "أعشق برج إيفل."], ["Ahmad", "Je visite le château de Versailles.", "أزور قصر فرساي."]]; // original dialogue [speaker, fr, ar], order kept, from the site's lesson data
+const VOC=[["la Tour Eiffel", "برج إيفل", "c_0"], ["le musée du Louvre", "متحف اللوفر", "c_1"], ["le château de Versailles", "قصر فرساي", "c_2"], ["la cathédrale Notre-Dame", "كاتدرائية نوتردام", "c_3"], ["l'Arc de Triomphe", "قوس النصر", "c_4"]]; // original vocabulary [fr, ar, imgKey]
+const STEPS=[{"t": "hot", "bg": "eiffel", "tag": "Paris · Tu es Noura", "label": "💬 Ahmad · le plan", "x": 60, "y": 85, "q": "Tu visites Paris avec Ahmad. Touche Ahmad : il a le plan.", "ar": "تزور باريس مع أحمد. اضغط على أحمد، معه الخريطة."}, {"t": "map", "items": [["la Tour Eiffel", 20, 45], ["le musée du Louvre", 55, 28], ["le château de Versailles", 14, 80], ["la cathédrale Notre-Dame", 72, 66], ["l'Arc de Triomphe", 86, 22]], "ok": "la Tour Eiffel", "q": "Où est la Tour Eiffel ? Touche-la sur le plan.", "ar": "أين برج إيفل؟ اضغط عليه في الخريطة."}, {"t": "me", "bg": "eiffel", "line": 0, "opts": [1, 0, 5], "q": "Montre la tour à Ahmad. Que dis-tu ?", "ar": "أشر إلى البرج لأحمد. ماذا تقول؟"}, {"t": "map", "items": [["la Tour Eiffel", 20, 45], ["le musée du Louvre", 55, 28], ["le château de Versailles", 14, 80], ["la cathédrale Notre-Dame", 72, 66], ["l'Arc de Triomphe", 86, 22]], "ok": "le musée du Louvre", "q": "Maintenant, allez au Louvre. Touche le musée du Louvre.", "ar": "الآن اذهبا إلى اللوفر. اضغط على متحف اللوفر."}, {"t": "npc", "bg": "louvre", "line": 1, "q": "Écoute Ahmad.", "ar": "استمع إلى أحمد."}, {"t": "me", "bg": "magni", "line": 2, "opts": [3, 2, 5], "q": "Tu regardes la pyramide. Que dis-tu ?", "ar": "تنظر إلى الهرم. ماذا تقول؟"}, {"t": "npc", "bg": "aime", "line": 3, "q": "Au bord de la Seine, écoute Ahmad.", "ar": "على ضفة نهر السين، استمع إلى أحمد."}, {"t": "me", "bg": "adore", "line": 4, "opts": [4, 0, 3], "q": "Et toi ? Dis ce que tu adores.", "ar": "وأنت؟ قل ما تعشقه."}, {"t": "map", "items": [["la Tour Eiffel", 20, 45], ["le musée du Louvre", 55, 28], ["le château de Versailles", 14, 80], ["la cathédrale Notre-Dame", 72, 66], ["l'Arc de Triomphe", 86, 22]], "ok": "le château de Versailles", "q": "Demain, Ahmad visite un château. Touche le château de Versailles.", "ar": "غدًا يزور أحمد قصرًا. اضغط على قصر فرساي."}, {"t": "npc", "bg": "versailles", "line": 5, "q": "Écoute Ahmad.", "ar": "استمع إلى أحمد."}];
+const $=id=>document.getElementById(id),lay=$('layer'),panel=$('panel');
+let st=0,score=0,hints=false,tries=0,timers=[],run=0;
+const V=k=>VOC.find(v=>v[0]===k);
+function say(t,who){try{if(parent&&parent!==window&&typeof parent.simSay==='function'){parent.simSay(t,who);return;}if(window.simSay){window.simSay(t,who);return;}}catch(e){}}function pickVoice(){}
+function later(fn,ms){const r=run;timers.push(setTimeout(()=>{if(r===run)fn()},ms))}
+function clear(){lay.innerHTML=''}
+function bg(k){$('bg').src=IMG[k]}
+function tag(t){const d=document.createElement('div');d.className='tag';d.textContent=t;lay.appendChild(d)}
+function bubble(fr,ar,who,side){const b=document.createElement('div');b.className='bub '+side;
+ b.innerHTML=`<span class="who">${who}</span>${fr} <button class="rep" aria-label="réécouter">🔊</button><span class="ar">${ar}</span>`;
+ b.querySelector('.rep').onclick=e=>{e.stopPropagation();say(fr,who)};lay.appendChild(b);say(fr,who);return b}
+function hot(txt,x,y,fn){const h=document.createElement('button');h.className='hot';h.textContent=txt;h.style.left=x+'%';h.style.top=y+'%';h.onclick=fn;lay.appendChild(h);return h}
+function setScore(){$('score').textContent='★ '+score}
+function gain(){const g=Math.max(1,3-tries);score+=g;setScore();return g}
+function head(s){return `<p class="q">${s.q||''} <span class="ar">${s.ar||''}</span></p>`}
+const PRESQUE='🙂 Presque ! Essaie encore. <span style="direction:rtl;display:inline-block">حاول مرة أخرى</span>';
+const ME=n=>'Toi ('+n+')';
+function next(){st++;go()}
+function start(){run++;timers.forEach(clearTimeout);timers=[];st=0;score=0;setScore();$('end').style.display='none';try{if(parent&&parent.simStop)parent.simStop()}catch(e){};go()}
+function go(){tries=0;const s=STEPS[st];if(!s)return finish();if(s.bg)bg(s.bg);clear();if(s.tag)tag(s.tag);(H[s.t])(s)}
+const H={
+ hot(s){panel.innerHTML=head(s);hot(s.label,s.x,s.y,next)},
+ npc(s){const l=DLG[s.line];bubble(l[1],l[2],l[0],'l');
+  panel.innerHTML=head({q:s.q||'Écoute '+l[0]+'.',ar:s.ar||'استمع، ثم تابع.'})+'<button class="btn" id="cont">Continuer ▶</button>';
+  let done=false;const f=()=>{if(done)return;done=true;next()};$('cont').onclick=f;later(f,s.wait||3600)},
+ me(s){const l=DLG[s.line];const opts=s.opts.map(i=>DLG[i]);
+  if(s.prev!=null){const p=DLG[s.prev];bubble(p[1],p[2],p[0],'l')}
+  panel.innerHTML=head({q:s.q||'Que réponds-tu ?',ar:s.ar||'ماذا تقول؟'})+'<div class="chs">'+opts.map((o,i)=>`<button class="ch" data-i="${s.opts[i]}">${o[1]}<span class="ar">${o[2]}</span></button>`).join('')+'</div><div class="fb" id="fb"></div>';
+  panel.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+   if(+b.dataset.i!==s.line){tries++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('fb').innerHTML=PRESQUE;return}
+   panel.querySelectorAll('.ch').forEach(x=>x.disabled=true);b.classList.add('ok');$('fb').textContent='✓ Très bien ! +'+gain()+' ★';
+   clear();if(s.tag)tag(s.tag);bubble(l[1],l[2],ME(l[0]),'r');later(next,s.wait||3000)})},
+ pick(s){panel.innerHTML=head(s)+'<div class="pick">'+s.items.map(k=>`<button data-k="${k}"><img src="${IMG[V(k)[2]]}" alt="">${k}<span class="ar">${V(k)[1]}</span></button>`).join('')+'</div><div class="fb" id="fb"></div>';
+  if(s.npc!=null){const l=DLG[s.npc];bubble(l[1],l[2],l[0],'l')}
+  panel.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+   if(b.dataset.k!==s.ok){tries++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('fb').innerHTML=PRESQUE;return}
+   panel.querySelectorAll('.pick button').forEach(x=>x.disabled=true);b.classList.add('ok');say(s.ok);$('fb').textContent='✓ '+s.ok+' ! +'+gain()+' ★';
+   if(s.line!=null){clear();if(s.tag)tag(s.tag);const l=DLG[s.line];bubble(l[1],l[2],ME(l[0]),'r')}
+   later(next,s.wait||(s.line!=null?3200:1600))})},
+ map(s){bg(s.bg||'map');panel.innerHTML=head(s)+'<div class="fb" id="fb"></div>';
+  s.items.forEach(([k,x,y])=>{const b=document.createElement('button');b.className='mapitem';b.dataset.k=k;b.style.left=x+'%';b.style.top=y+'%';b.innerHTML=`<img src="${IMG[V(k)[2]]}" alt="">${k}`;lay.appendChild(b);
+   b.onclick=()=>{if(b.disabled)return;if(k!==s.ok){tries++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('fb').innerHTML=PRESQUE;return}
+    lay.querySelectorAll('.mapitem').forEach(x=>x.disabled=true);b.classList.add('ok');say(k);$('fb').textContent='✓ '+k+' ! +'+gain()+' ★';later(next,1500)}})},
+ pay(s){let paid=[];const need=s.total;if(s.npc!=null){const l=DLG[s.npc];bubble(l[1],l[2],l[0],'l')}
+  panel.innerHTML=head(s)+`<div class="money" id="purse">${[5,10,20,50].map(n=>`<button data-c="${n}" aria-label="${n} euros">${note(n,140)}</button>`).join('')}</div><div class="tray" id="tray"></div><div class="payrow"><span>Total : <b id="tot">0 €</b> / ${need} €</span><button class="btn alt" id="undo">↩︎ Reprendre</button><button class="btn" id="pay">💶 Payer</button></div><div class="fb" id="fb"></div>`;
+  const draw=()=>{const t=paid.reduce((a,b)=>a+b,0);$('tot').textContent=t+' €';$('tray').innerHTML=paid.map(c=>note(c,64)).join('');return t};
+  panel.querySelectorAll('#purse button').forEach(b=>b.onclick=()=>{paid.push(+b.dataset.c);draw();$('fb').textContent=''});
+  $('undo').onclick=()=>{paid=[];draw();$('fb').textContent=''};
+  $('pay').onclick=()=>{if($('pay').disabled)return;const t=draw();
+   if(t<need){tries++;$('fb').innerHTML=`🙂 Presque ! Il manque ${need-t} €. <span style="direction:rtl;display:inline-block">ينقصك ${need-t} يورو</span>`;return}
+   if(t>need){tries++;$('fb').innerHTML=`🙂 Presque ! C'est trop : ${t} €. Paie ${need} € exactement. <span style="direction:rtl;display:inline-block">المبلغ أكثر من اللازم، ادفع ${need} يورو بالضبط</span>`;paid=[];draw();return}
+   panel.querySelectorAll('button').forEach(x=>x.disabled=true);$('fb').textContent='✓ Parfait, '+need+' € ! +'+gain()+' ★';say(need+' euros');later(next,1800)}},
+};
+function note(v,w){const c={5:['#c7cdc4','#6f7a6c'],10:['#f2b3a6','#b4473a'],20:['#a9c7ec','#2f5f9a'],50:['#f6c58a','#b8661a']}[v];
+ return `<svg width="${w}" height="${w*.52}" viewBox="0 0 200 104"><rect x="1" y="1" width="198" height="102" rx="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/><path d="M60 92 V40 Q60 22 80 22 Q100 22 100 40 V92" fill="none" stroke="${c[1]}" stroke-width="5"/><path d="M106 92 V48 Q106 34 120 34 Q134 34 134 48 V92" fill="none" stroke="${c[1]}" stroke-width="4" opacity=".7"/><circle cx="168" cy="34" r="16" fill="none" stroke="#d6c25a" stroke-width="2" stroke-dasharray="2 4"/><text x="14" y="34" font-family="Arial" font-weight="800" font-size="30" fill="${c[1]}">${v}</text><text x="186" y="94" text-anchor="end" font-family="Arial" font-weight="800" font-size="34" fill="${c[1]}">${v}</text><text x="14" y="94" font-family="Arial" font-size="13" font-weight="700" fill="${c[1]}">EURO</text></svg>`}
+function finish(){const max=STEPS.filter(s=>['me','pick','map','pay'].includes(s.t)).length*3;clear();
+ panel.innerHTML='<p class="q">Fin de la simulation. <span class="ar">نهاية المحاكاة</span></p>';
+ later(()=>{$('endStars').textContent='★ '+score+' / '+max;$('endTxt').textContent=score>=max-2?'Excellent ! Tu es un vrai guide de Paris !':'Bien joué ! Rejoue pour gagner toutes les étoiles.';$('end').style.display='flex'},600)}
+$('replay').onclick=start;$('restartTop').onclick=start;
+$('hintBtn').onclick=()=>{hints=!hints;document.body.classList.toggle('hints',hints)};
+start();
+</script></body></html>

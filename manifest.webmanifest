@@ -1,0 +1,27 @@
+{
+  "name": "Bonjour La France — ثانوية سلوى - نظام المسارات",
+  "short_name": "Bonjour La France",
+  "description": "الكتاب التفاعلي للغة الفرنسية، إعداد المعلمة بروج شعيب",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#13284a",
+  "theme_color": "#13284a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "assets/img/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

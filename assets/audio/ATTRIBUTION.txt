@@ -1,0 +1,13 @@
+French recordings generated locally with Piper TTS and fr_FR-siwis-medium.
+Model publisher: rhasspy / Michael Hansen.
+Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD
+Model files: https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium
+The model card identifies its training dataset license as CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+SIWIS dataset citation: Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). The SIWIS French Speech Synthesis Database, 2016 [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. https://doi.org/10.7488/ds/1705
+Training dataset: https://datashare.ed.ac.uk/handle/10283/2353
+Changes: newly synthesized French lesson text; length_scale 1.1; mono 22,050 Hz WAV encoded as 48 kbps MP3.
+The public piper-voices repository README declares license: mit. The individual voice model card identifies its dataset as CC BY 4.0 and states the voice was fine-tuned from the U.S. English lessac medium voice. Both the exact repository README and model card are retained. Repository README: https://huggingface.co/rhasspy/piper-voices/raw/main/README.md
+Piper engine: https://github.com/OHF-Voice/piper1-gpl (GPL-3.0). The engine and model are NOT included in the downloadable lesson ZIP; generated recordings and attribution are included.
+Original website lessons, illustrations and other original assets retain their existing ownership and rights. This attribution does not claim those assets are CC BY.
+One synthesized French voice is used for all characters. No voice cloning is performed.

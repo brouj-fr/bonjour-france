@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="fr"><head><meta name="format-detection" content="telephone=no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation – Dans un café</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:#fdf3ea;color:#3a2230}
+#sim{max-width:1100px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top h2{margin:0;font-size:26px;color:#7a2949;flex:1}
+.stars{font-size:24px;font-weight:700;color:#c98a00;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.btn{font:inherit;font-size:20px;border:0;border-radius:14px;padding:10px 16px;background:#7a2949;color:#fff;cursor:pointer;min-height:48px;touch-action:manipulation}
+.btn.alt{background:#fff;color:#7a2949;border:2px solid #7a2949}
+.stage{position:relative;width:min(100%,calc(64vh*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #7a294933;background:#000}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.hot{position:absolute;transform:translate(-50%,-50%);background:#fffc;border:3px solid #c96f93;border-radius:30px;padding:8px 16px;font-size:20px;font-weight:700;color:#7a2949;cursor:pointer;animation:pulse 1.6s infinite;min-height:48px;white-space:nowrap}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #c96f9344}}
+.bub{position:absolute;max-width:46%;background:#fff;border:3px solid #3a2230;border-radius:22px;padding:12px 16px;font-size:24px;line-height:1.3;box-shadow:3px 4px 0 #3a2230;animation:pop .3s}
+.bub:after{content:"";position:absolute;bottom:-18px;left:30px;border:10px solid transparent;border-top:12px solid #3a2230}
+.bub.me{background:#fff4d6}
+.bub .who{display:block;font-size:15px;color:#c96f93;font-weight:700}
+.bub .ar{display:none;font-size:18px;color:#555;direction:rtl;margin-top:4px}
+body.hints .bub .ar,body.hints .ch .ar{display:block}
+.bub .rep{border:0;background:#f1dde6;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;margin-left:6px;vertical-align:middle}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.panel{margin-top:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #0001;min-height:90px}
+.panel .q{font-size:20px;margin:0 0 8px;color:#7a2949;font-weight:700}
+.chs{display:grid;gap:10px}
+.ch{font:inherit;font-size:24px;text-align:left;border:3px solid #e6c7d4;background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px}
+.ch .ar{display:none;font-size:17px;color:#666;direction:rtl}
+.ch.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.ch.ok{border-color:#3a9a6a;background:#e6f6ec}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{font-size:20px;margin-top:8px;min-height:28px}
+.menu{position:absolute;left:31%;top:2%;width:16%;background:#2e3b34;border:6px solid #7a5034;border-radius:8px;color:#fff;padding:6px;font-family:Georgia;cursor:pointer}
+.menu b{display:block;text-align:center;font-size:clamp(12px,1.8vw,20px)}
+.menu div{font-size:clamp(10px,1.3vw,15px)}
+#menuPop{position:absolute;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:5}
+#menuPop .card{background:#2e3b34;color:#fff;border:8px solid #7a5034;border-radius:14px;padding:14px;width:min(92%,620px);font-family:Georgia}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:#fff;color:#3a2230;border-radius:12px;padding:6px;text-align:center;cursor:pointer;border:3px solid transparent;font-size:18px}
+.item img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.item.on{border-color:#f2c94c}
+#end{position:absolute;inset:0;background:#fff8f0ee;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;padding:20px}
+#end h3{font-size:40px;margin:6px;color:#7a2949}#end .big{font-size:52px;color:#c98a00}
+.ahmad{position:absolute}
+
+.bill{position:absolute;left:66%;top:14%;width:20%;background:#fffdf5;border:2px solid #c9b6a6;border-radius:6px;padding:8px;font-family:Georgia;transform:rotate(-6deg);box-shadow:2px 3px 8px #0003;font-size:clamp(12px,1.6vw,20px);text-align:center}
+.bill .tot{font-size:clamp(18px,2.6vw,32px);font-weight:700;color:#7a2949}
+.money{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.money button{border:0;background:none;padding:2px;cursor:pointer;touch-action:manipulation}
+.money svg{display:block}
+.tray{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center;justify-content:center;background:#fbeee4;border-radius:12px;padding:4px;margin:6px 0}
+.tray svg{width:44px;height:auto}
+.payrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:24px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick button{font:inherit;font-size:20px;background:#fff;border:3px solid #e6c7d4;border-radius:16px;padding:6px;cursor:pointer}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.pick button.ok{border-color:#3a9a6a;background:#e6f6ec}.pick button.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.basket{font-size:20px;margin:6px 0;color:#2f6b55;font-weight:700}
+</style></head><body>
+<div id="sim">
+<div class="top"><h2>☕ Dans un café – simulation</h2><span class="stars" id="score">★ 0</span>
+<button class="btn alt" id="hintBtn">عربي ؟</button><button class="btn alt" id="restartTop">Rejouer</button></div>
+<div class="stage" id="stage"><img class="bg" id="bg" alt="">
+<div id="layer"></div>
+<div id="menuPop"><div class="card"><h3 style="margin:0 0 10px;text-align:center">La carte – Le Petit Café</h3><div class="items" id="items"></div><p id="itemSay" style="text-align:center;font-size:20px;min-height:26px"></p><div style="text-align:center"><button class="btn" id="menuClose">OK</button></div></div></div>
+<div id="end"><h3>Bravo !</h3><div class="big" id="endStars"></div><p id="endTxt" style="font-size:24px"></p><p style="font-size:20px;direction:rtl">أحسنت! أكملت المحادثة في المقهى.</p><button class="btn" id="replay">Rejouer</button></div>
+</div>
+<div class="panel" id="panel"></div>
+</div>
+<script>
+const IMG={"wallet": "i0.webp", "street": "i1.webp", "counter": "i2.webp", "table": "i3.webp", "cafecreme": "i4.webp", "croissant": "i5.webp", "jus": "i6.webp", "addition": "i7.webp", "carte": "i8.webp"};
+const DLG=[["Noura", "Bonjour !", "مرحبًا!"], ["Le serveur", "Bonjour Monsieur, vous désirez ?", "مرحبًا يا سيدي، ماذا تطلب؟"], ["Noura", "Un café crème et un croissant, s'il vous plaît.", "قهوة بالحليب وكرواسون، من فضلك."], ["Le serveur", "Très bien. Sur place ou à emporter ?", "جيد جدًا. هنا أم سَفَري؟"], ["Noura", "Sur place.", "هنا."], ["Noura", "L'addition, s'il vous plaît.", "الحساب، من فضلك."], ["Le serveur", "Voilà. Ça fait 5 euros.", "تفضل. المجموع ٥ يورو."], ["Noura", "Je paie par carte. Merci !", "أدفع بالبطاقة. شكرًا!"], ["Le serveur", "Merci à vous, bonne journée !", "شكرًا لكِ، يومًا سعيدًا!"]]; // original Leçon 6 dialogue [speaker, fr, ar], order kept
+const VOC=[["un café crème", "قهوة بالحليب", "cafecreme"], ["un croissant", "كرواسون", "croissant"], ["un jus d'orange", "عصير برتقال", "jus"], ["l'addition", "الحساب", "addition"], ["par carte", "بالبطاقة", "carte"]];
+const PAY_LINE=["Noura","Je paie en espèces.","أدفع نقدًا."]; // Leçon 6 « Je paie par carte / en espèces » (also Leçon 7 dialogue)
+const PRICE=5; // « Ça fait 5 euros. » (dialogue)
+const L=i=>({who:DLG[i][0],fr:DLG[i][1],ar:DLG[i][2]});
+// bubble anchors per scene, chosen to stay clear of every face
+const POS={counter:{w:[3,24],me:[3,64]},table:{w:[37,30],me:[37,62]},wallet:{w:[3,4],me:[3,70]}};
+const STEPS=[
+ {sc:'counter',type:'choice',pre:null,q:"Le serveur est là. Tu dis…",qa:"النادل أمامك. ماذا تقول؟",ok:0,bad:[5,4]},
+ {sc:'counter',type:'order',pre:1,q:"Le serveur demande : « Vous désirez ? » Touche les images de ta commande.",qa:"اضغط على صور ما تطلبه: قهوة بالحليب وكرواسون.",say:2},
+ {sc:'counter',type:'choice',pre:3,q:"Le serveur demande : « Sur place ou à emporter ? »",qa:"النادل يسأل: هنا أم سَفَري؟ أنت ستجلس في المقهى.",ok:4,bad:[5,7],thenTable:1},
+ {sc:'table',type:'choice',pre:null,q:"Tu as fini. Tu demandes…",qa:"انتهيت. ماذا تطلب؟",ok:5,bad:[2,0]},
+ {sc:'wallet',type:'pay',pre:6,q:"Ouvre ton porte-monnaie et touche les pièces et les billets.",qa:"افتح المحفظة واختر النقود المناسبة.",post:8,end:1}
+];
+let st,score,tries,hints=false,cur=null;
+const $=id=>document.getElementById(id),lay=$('layer'),panel=$('panel');
+function pickVoice(){}
+
+function say(t,who){try{if(parent&&parent!==window&&typeof parent.simSay==='function'){parent.simSay(t,who);return;}if(window.simSay){window.simSay(t,who);return;}}catch(e){}}function pickVoice(){}
+function bg(k){cur=k;$('bg').src=IMG[k]}
+function clear(){lay.innerHTML='';if(cur==='counter')counterDecor();if(cur==='wallet')billDecor()}
+function bubble(line,me,xy){const p=xy||POS[cur][me?'me':'w'];const b=document.createElement('div');b.className='bub'+(me?' me':'');b.style.left=p[0]+'%';b.style.top=p[1]+'%';if(cur==='table')b.style.maxWidth='34%';
+ b.innerHTML=`<span class="who">${me?'Toi (Noura)':line.who}</span>${line.fr} <button class="rep" aria-label="réécouter">🔊</button><span class="ar">${line.ar}</span>`;
+ b.querySelector('.rep').onclick=e=>{e.stopPropagation();say(line.fr,line.who||who)};lay.appendChild(b);say(line.fr,line.who||who);return b}
+function hot(txt,x,y,fn){const h=document.createElement('button');h.className='hot';h.textContent=txt;h.style.left=x+'%';h.style.top=y+'%';h.onclick=fn;lay.appendChild(h);return h}
+function setScore(){$('score').textContent='★ '+score}
+function info(html){panel.innerHTML=html}
+function start(){st=0;score=0;setScore();$('end').style.display='none';try{if(parent&&parent.simStop)parent.simStop()}catch(e){};street()}
+function street(){bg('street');clear();info(`<p class="q">Tu es à Paris, devant « Le Petit Café ». Tu joues le rôle de Noura.</p><p class="q" style="direction:rtl;color:#555">أنت في باريس أمام المقهى. تؤدي دور نورة. اضغط على الباب للدخول.</p>`);
+ hot('🚪 Entrer',53,62,counter)}
+function counter(){bg('counter');clear();info('<p class="q">Touche le serveur pour lui parler. <span style="direction:rtl;display:inline-block">اضغط على النادل لتتكلم معه.</span></p>');
+ const h=hot('🗣️ Parler au serveur',70,90,()=>{h.remove();ask()});}
+function counterDecor(){const m=document.createElement('div');m.className='menu';m.id='menuBoard';m.innerHTML='<b>La carte</b>'+VOC.map(v=>`<div>${v[0]}</div>`).join('');m.onclick=openMenu;lay.appendChild(m)}
+function billDecor(){const d=document.createElement('div');d.className='bill';d.innerHTML=`<div>Le Petit Café</div><div>L'addition</div><div>un café crème<br>un croissant</div><div class="tot">${PRICE},00 €</div>`;lay.appendChild(d)}
+function openMenu(){const it=$('items');it.innerHTML=VOC.map((v,i)=>`<div class="item" data-i="${i}"><img src="${IMG[v[2]]}" alt=""><div><b>${v[0]}</b></div><div style="direction:rtl;font-size:15px">${v[1]}</div></div>`).join('');
+ it.querySelectorAll('.item').forEach(e=>e.onclick=()=>{it.querySelectorAll('.item').forEach(x=>x.classList.remove('on'));e.classList.add('on');const v=VOC[e.dataset.i];$('itemSay').textContent=v[0];say(v[0])});
+ $('itemSay').textContent='';$('menuPop').style.display='flex'}
+$('menuClose').onclick=()=>$('menuPop').style.display='none';
+function head(s){return `<p class="q">${s.q}<span style="display:block;direction:rtl;color:#777;font-size:17px">${hints?s.qa:''}</span></p>`}
+function ask(){const s=STEPS[st];tries=0;if(s.sc!==cur)bg(s.sc);clear();
+ if(s.pre!=null)bubble(L(s.pre),false);
+ if(s.type==='order')return orderStep(s);
+ if(s.type==='pay')return payStep(s);
+ const opts=[s.ok,...s.bad].sort(()=>Math.random()-.5);
+ info(head(s)+`<div class="chs">${opts.map(i=>`<button class="ch" data-i="${i}">${DLG[i][1]}<span class="ar">${DLG[i][2]}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.ch').forEach(b=>b.onclick=()=>choose(b,+b.dataset.i))}
+function gain(){const pts=tries===0?3:tries===1?2:1;score+=pts;setScore();return pts}
+function presque(){$('fb').innerHTML='🙂 Presque ! Essaie encore. <span style="direction:rtl;display:inline-block">حاول مرة أخرى</span>'}
+function choose(b,i){const s=STEPS[st];if(b.disabled)return;
+ if(i!==s.ok){tries++;b.classList.add('bad');b.disabled=true;presque();return}
+ b.classList.add('ok');panel.querySelectorAll('.ch').forEach(x=>x.disabled=true);$('fb').textContent='✓ Très bien ! +'+gain()+' ★';
+ clear();bubble(L(s.ok),true);setTimeout(next,2600)}
+function next(){const s=STEPS[st];st++;if(s.thenTable)return toTable();ask()}
+/* visual ordering: tap pictures; the dialogue order is café crème + croissant */
+function orderStep(s){const want=['cafecreme','croissant'],got=new Set();
+ const opts=VOC.filter(v=>['cafecreme','croissant','jus'].includes(v[2]));
+ info(head(s)+`<div class="pick">${opts.map(v=>`<button data-k="${v[2]}"><img src="${IMG[v[2]]}" alt=""><div><b>${v[0]}</b></div><div style="direction:rtl;font-size:15px">${v[1]}</div></button>`).join('')}</div><div class="basket" id="basket">Ta commande : —</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=VOC.find(x=>x[2]===k);say(v[0]);
+  if(!want.includes(k)){tries++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);$('fb').innerHTML=`🙂 Presque ! Tu veux un café crème et un croissant. <span style="direction:rtl;display:inline-block">حاول مرة أخرى</span>`;return}
+  if(got.has(k))return;got.add(k);b.classList.add('ok');b.disabled=true;
+  $('basket').textContent='Ta commande : '+[...got].map(x=>VOC.find(y=>y[2]===x)[0]).join(' + ');$('fb').textContent='✓ '+v[0]+' !';
+  if(got.size===want.length){panel.querySelectorAll('.pick button').forEach(x=>x.disabled=true);
+   setTimeout(()=>{$('fb').textContent='✓ Très bien ! +'+gain()+' ★';clear();bubble(L(s.say),true);setTimeout(next,3000)},900)}})}
+/* euro money (SVG) */
+const COINS=[[200,'2 €'],[100,'1 €'],[50,'50 c'],[20,'20 c'],[10,'10 c']],NOTES=[[1000,'10'],[500,'5']];
+function coinSVG(c,sz){const r=sz/2,bi=c>=100,ring=c===200?'#e0b84a':'#c9ccd1',core=c===200?'#c9ccd1':'#e0b84a',gold='#d8a93a';
+ const lab=c>=100?c/100:c;return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${bi?ring:gold}" stroke="#8a6d2a" stroke-width="2"/>${bi?`<circle cx="50" cy="50" r="33" fill="${core}" stroke="#8a8a8a" stroke-width="1.5"/>`:'<circle cx="50" cy="50" r="42" fill="none" stroke="#a9842c" stroke-width="2"/>'}${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<path d="M${50+40*Math.cos(a)} ${50+40*Math.sin(a)} l2 -4 l2 4z" fill="${bi?'#777':'#8a6d2a'}" opacity=".7"/>`}).join('')}<text x="50" y="${c>=100?60:56}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${c>=100?34:28}" fill="#4a3a1a">${lab}</text><text x="50" y="${c>=100?78:76}" text-anchor="middle" font-family="Arial" font-size="13" fill="#4a3a1a">${c>=100?'EURO':'CENT'}</text></svg>`}
+function noteSVG(v,w){const col=v==='5'?['#c7cdc4','#8f9a8c']:['#f2b3a6','#c4574a'];return `<svg width="${w}" height="${w*.52}" viewBox="0 0 200 104"><rect x="1" y="1" width="198" height="102" rx="6" fill="${col[0]}" stroke="${col[1]}" stroke-width="2"/><path d="M60 92 V40 Q60 22 80 22 Q100 22 100 40 V92" fill="none" stroke="${col[1]}" stroke-width="5"/><path d="M106 92 V48 Q106 34 120 34 Q134 34 134 48 V92" fill="none" stroke="${col[1]}" stroke-width="4" opacity=".7"/><circle cx="168" cy="34" r="16" fill="none" stroke="#d6c25a" stroke-width="2" stroke-dasharray="2 4"/><text x="14" y="34" font-family="Arial" font-weight="800" font-size="30" fill="${col[1]}">${v}</text><text x="186" y="94" text-anchor="end" font-family="Arial" font-weight="800" font-size="34" fill="${col[1]}">${v}</text><text x="14" y="94" font-family="Arial" font-size="13" font-weight="700" fill="${col[1]}">EURO</text><rect x="150" y="56" width="4" height="46" fill="#bfc6cc"/></svg>`}
+function fmt(c){return (c/100).toFixed(2).replace('.',',')+' €'}
+function cashStep(s){let paid=[];
+ info(head(s)+`<div class="money" id="purse">${NOTES.map(n=>`<button data-c="${n[0]}" aria-label="${n[1]} euros">${noteSVG(n[1],150)}</button>`).join('')}${COINS.map(c=>`<button data-c="${c[0]}" aria-label="${c[1]}">${coinSVG(c[0],c[0]>=100?78:64)}</button>`).join('')}</div>
+ <div class="tray" id="tray"></div><div class="payrow"><span>Total : <b id="tot">0,00 €</b> / ${fmt(PRICE*100)}</span><button class="btn alt" id="undo">↩︎ Reprendre</button><button class="btn" id="pay">💶 Payer</button></div><div class="fb" id="fb"></div>`);
+ const draw=()=>{const t=paid.reduce((a,b)=>a+b,0);$('tot').textContent=fmt(t);$('tray').innerHTML=paid.map(c=>c>=500?noteSVG(c/100+'',70):coinSVG(c,38)).join('');return t};
+ panel.querySelectorAll('#purse button').forEach(b=>b.onclick=()=>{paid.push(+b.dataset.c);draw();$('fb').textContent=''});
+ $('undo').onclick=()=>{paid=[];draw();$('fb').textContent=''};
+ $('pay').onclick=()=>{const t=draw(),need=PRICE*100;
+  if(t<need){tries++;$('fb').innerHTML=`🙂 Presque ! Il manque ${fmt(need-t)}. <span style="direction:rtl;display:inline-block">ينقصك ${fmt(need-t)}</span>`;return}
+  if(t>need){tries++;$('fb').innerHTML=`🙂 C'est trop ! Le serveur te rend ${fmt(t-need)} de monnaie. Essaie de payer ${fmt(need)} exactement. <span style="direction:rtl;display:inline-block">دفعت أكثر، الباقي ${fmt(t-need)}. حاول دفع المبلغ بالضبط.</span>`;paid=[];setTimeout(draw,1800);return}
+  panel.querySelectorAll('button').forEach(x=>x.disabled=true);$('fb').textContent='✓ Parfait, '+fmt(need)+' ! +'+gain()+' ★';
+  clear();bubble({who:'Noura',fr:PAY_LINE[1],ar:PAY_LINE[2]},true);
+  setTimeout(()=>{bubble(L(s.post),false);finish()},2600)}}
+
+function cardSVG(w){return `<svg width="${w}" height="${w*.63}" viewBox="0 0 170 107"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b9a"/><stop offset="1" stop-color="#7a2949"/></linearGradient></defs><rect x="1" y="1" width="168" height="105" rx="10" fill="url(#cg)"/><rect x="18" y="34" width="28" height="22" rx="4" fill="#e9c46a"/><path d="M18 45h28M32 34v22" stroke="#b8902e"/><path d="M58 38q6 7 0 14M64 35q9 10 0 20" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><text x="18" y="80" font-family="monospace" font-size="11" fill="#fff" letter-spacing="1">•••• •••• •••• 2026</text><text x="18" y="97" font-family="Arial" font-size="9" fill="#fff" opacity=".85">CARTE BANCAIRE</text><circle cx="140" cy="88" r="9" fill="#fff" opacity=".35"/><circle cx="152" cy="88" r="9" fill="#fff" opacity=".2"/></svg>`}
+function termSVG(msg,ok){return `<svg width="190" height="250" viewBox="0 0 190 250"><rect x="5" y="5" width="180" height="240" rx="22" fill="#3a3f47"/><rect x="22" y="24" width="146" height="78" rx="8" fill="${ok?'#d8f3e0':'#cfe6f2'}"/><text x="95" y="56" text-anchor="middle" font-family="Arial" font-size="15" fill="#234">${ok?'Paiement accepté':'Montant'}</text><text x="95" y="88" text-anchor="middle" font-family="Arial" font-weight="700" font-size="28" fill="#123">${msg}</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${32+c*45}" y="${118+r*34}" width="36" height="26" rx="6" fill="#59606b"/>`).join('')).join('')}<path d="M80 230q15-12 30 0M86 222q9-7 18 0" stroke="#9fd" stroke-width="3" fill="none"/></svg>`}
+function payStep(s){
+ info(head(s).replace(s.q,"Comment tu paies ? Choisis : la carte ou les espèces.").replace(s.qa,"كيف تدفع؟ اختر البطاقة أو النقود.")+`<div class="payrow"><button class="ch" id="byCard" style="text-align:center;display:flex;flex-direction:column;align-items:center">${cardSVG(170)}<b>Par carte</b><span class="ar">بالبطاقة</span></button><button class="ch" id="byCash" style="text-align:center;display:flex;flex-direction:column;align-items:center"><span style="display:flex;gap:6px;align-items:center">${noteSVG('5',110)}${coinSVG(200,56)}</span><b>En espèces</b><span class="ar">نقدًا</span></button></div>`);
+ $('byCash').onclick=()=>{say('en espèces');cashStep(s)};$('byCard').onclick=()=>{say('par carte');cardStep(s)}}
+function cardStep(s){
+ info(head(s).replace(s.q,"Touche la carte pour payer sur le terminal.").replace(s.qa,"اضغط على البطاقة للدفع على الجهاز.")+`<div class="payrow"><div id="term">${termSVG(fmt(PRICE*100),false)}</div><button class="ch" id="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;animation:pulse 1.6s infinite">${cardSVG(200)}<b>👆 Touche / maintiens</b></button></div><div class="fb" id="fb"></div><button class="btn alt" id="back" style="margin-top:6px">↩︎ Espèces</button>`);
+ $('back').onclick=()=>cashStep(s);
+ $('card').onclick=()=>{panel.querySelectorAll('button').forEach(x=>x.disabled=true);$('term').innerHTML=termSVG('✓ '+fmt(PRICE*100),true);$('fb').textContent='✓ Paiement accepté ! +'+gain()+' ★';
+  clear();bubble(L(7),true);setTimeout(()=>{bubble(L(s.post),false);finish()},2600)}}
+function toTable(){info('<p class="q">Va à ta table. <span style="direction:rtl">اذهب إلى الطاولة.</span></p>');
+ hot('🪑 Aller à la table',88,62,()=>{bg('table');clear();
+   info('<p class="q">Touche Noura pour écouter tout le dialogue, ou continue.</p><button class="btn" id="go">Continuer ▶</button>');
+   hot('Noura 🔊',22,80,playModel);
+   $('go').onclick=()=>{ask()}})}
+let modelT=null;
+function playModel(){clearTimeout(modelT);let k=0;const step=()=>{if(k>=DLG.length||cur!=='table')return;clear();hot('Noura 🔊',22,80,playModel);bubble(L(k),false,[37,30]);k++;modelT=setTimeout(step,2600)};step()}
+function finish(){setTimeout(()=>{const max=STEPS.length*3;$('endStars').textContent='★ '+score+' / '+max;$('endTxt').textContent=score>=max-2?'Excellent ! Tu parles comme au café à Paris !':'Bien joué ! Rejoue pour gagner toutes les étoiles.';$('end').style.display='flex';info('<p class="q">Fin de la simulation.</p>')},2800)}
+$('replay').onclick=start;$('restartTop').onclick=start;
+$('hintBtn').onclick=()=>{hints=!hints;document.body.classList.toggle('hints',hints)};
+start();
+</script></body></html>

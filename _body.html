@@ -1,0 +1,22 @@
+<body>
+<div id="prog"><div id="bar"></div></div>
+<header role="toolbar" aria-label="أدوات الكتاب">
+<div class="brand"><span class="mark" aria-hidden="true">BF</span><span class="t"><b lang="fr" dir="ltr">Bonjour La France</b><small>ثانوية سلوى - نظام المسارات · قسم اللغة الفرنسية</small></span></div>
+<div class="tools">
+<button class="ib" data-tip="الفهرس" aria-label="الفهرس" onclick="go(1)"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></button>
+<button class="ib" data-tip="الترجمة العربية" aria-label="الترجمة العربية" onclick="tgl('showAr',this)"><span class="gl">ع</span></button>
+<button class="ib" data-tip="قراءة بطيئة" aria-label="قراءة بطيئة" onclick="slow=!slow;this.classList.toggle('act')"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></button>
+<label class="vwrap" data-tip="الصوت الفرنسي"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 010 8"/></svg><select id="vsel" aria-label="الصوت الفرنسي" onchange="setVoice(this.value)"></select></label>
+<button class="ib" data-tip="مساعدة الصوت" aria-label="مساعدة الصوت" onclick="document.getElementById('vhelp').classList.toggle('hide')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
+<span class="sep"></span>
+<button class="ib wide" data-tip="وضع المعلمة للسبورة" aria-label="وضع المعلمة" onclick="tgl('teacher',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">المعلمة</span></button>
+<button id="ansBtn" class="ib" data-tip="إظهار الإجابات" aria-label="إظهار الإجابات" onclick="toggleAns(this)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<span id="stars" aria-live="polite">⭐ 0</span></div></header>
+<div id="table"><div id="book"><div id="page" class="page"></div></div></div>
+<nav><button class="nv" onclick="prev()" aria-label="الصفحة السابقة"><span aria-hidden="true">›</span><span class="lbl">السابق</span></button><span id="pno"></span><button class="nv pri" onclick="next()" aria-label="الصفحة التالية"><span class="lbl">التالي</span><span aria-hidden="true">‹</span></button></nav>
+<div id="toast"></div><div id="vhelp" class="hide"><button class="x" onclick="this.parentElement.classList.add('hide')">✕</button><h3>🎙️ لأفضل صوت فرنسي طبيعي</h3><ul>
+<li><b>Windows / Edge:</b> افتحي الكتاب في متصفح Microsoft Edge واختاري صوتًا يحتوي اسمه «Online (Natural)» مثل Denise أو Henri أو Eloise. أو: الإعدادات ← الوقت واللغة ← الكلام ← إضافة أصوات ← Français (France).</li>
+<li><b>Chrome:</b> اختاري «Google français».</li>
+<li><b>iPhone / iPad:</b> الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← الفرنسية ← نزّلي Amélie أو Thomas (Enhanced / Premium).</li>
+<li><b>Android:</b> الإعدادات ← إخراج تحويل النص إلى كلام ← محرك Google ← تثبيت البيانات الصوتية ← Français (France) ← اختاري صوتًا عالي الجودة.</li>
+<li><b>Mac:</b> إعدادات النظام ← تسهيلات الاستخدام ← المحتوى المنطوق ← صوت النظام ← إدارة الأصوات ← Français.</li></ul><p>بعد التثبيت أعيدي فتح الكتاب واختاري الصوت من القائمة في الأعلى.</p></div>

@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="fr"><head><meta name="format-detection" content="telephone=no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation – Leçon 8 : C'est où ?</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:#fdf3ea;color:#3a2230}
+#sim{max-width:1100px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top h2{margin:0;font-size:26px;color:#7a2949;flex:1}
+.stars{font-size:24px;font-weight:700;color:#c98a00;background:#fff;border-radius:20px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.btn{font:inherit;font-size:20px;border:0;border-radius:14px;padding:10px 16px;background:#7a2949;color:#fff;cursor:pointer;min-height:48px;touch-action:manipulation}
+.btn.alt{background:#fff;color:#7a2949;border:2px solid #7a2949}
+.stage{position:relative;width:min(100%,calc(64vh*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #7a294933;background:#000}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hot{position:absolute;transform:translate(-50%,-50%);background:#fffc;border:3px solid #c96f93;border-radius:30px;padding:8px 16px;font:inherit;font-size:20px;font-weight:700;color:#7a2949;cursor:pointer;animation:pulse 1.6s infinite;min-height:48px;white-space:nowrap;z-index:2}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #c96f9344}}
+.bub{position:absolute;max-width:44%;background:#fff;border:3px solid #3a2230;border-radius:22px;padding:12px 16px;font-size:clamp(16px,2.2vw,24px);line-height:1.3;box-shadow:3px 4px 0 #3a2230;animation:pop .3s;z-index:3}
+.bub:after{content:"";position:absolute;bottom:-20px;left:30px;border:10px solid transparent;border-top:12px solid #3a2230}
+.bub.r:after{left:auto;right:30px}
+.bub.me{background:#fff4d6}
+.bub .who{display:block;font-size:15px;color:#c96f93;font-weight:700}
+.bub .ar{display:none;font-size:17px;color:#555;direction:rtl;margin-top:4px}
+body.hints .bub .ar,body.hints .ch .ar,body.hints .qa{display:block!important}
+.qa{display:none!important;direction:rtl;color:#777;font-size:17px}
+.bub .rep{border:0;background:#f1dde6;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;margin-left:6px;vertical-align:middle}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.panel{margin-top:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px #0001;min-height:90px}
+.panel .q{font-size:20px;margin:0 0 8px;color:#7a2949;font-weight:700}
+.chs{display:grid;gap:10px}
+.ch{font:inherit;font-size:22px;text-align:left;border:3px solid #e6c7d4;background:#fff;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px;color:#3a2230}
+.ch .ar{display:none;font-size:17px;color:#666;direction:rtl}
+.ch.bad,.pick button.bad{border-color:#e07a5f;background:#fdeee9;animation:shake .4s}
+.ch.ok,.pick button.ok{border-color:#3a9a6a;background:#e6f6ec}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{font-size:20px;margin-top:8px;min-height:28px}
+#end{position:absolute;inset:0;background:#fff8f0ee;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:9;padding:20px}
+#end h3{font-size:40px;margin:6px;color:#7a2949}#end .big{font-size:52px;color:#c98a00}
+/* map overlay */
+#map{position:absolute;inset:0;display:none;background:#cfe3c4;z-index:4}
+#map svg.roads{position:absolute;inset:0;width:100%;height:100%}
+.bld{position:absolute;transform:translate(-50%,-100%);width:15%;border-radius:8px;background:#fff;padding:3px;box-shadow:0 3px 8px #0003;text-align:center;font-size:clamp(11px,1.5vw,17px);font-weight:700}
+.bld img{width:100%;display:block}
+#me{position:absolute;width:5%;aspect-ratio:1;border-radius:50%;background:#c96f93;border:4px solid #fff;box-shadow:0 0 0 3px #c96f93,0 4px 8px #0005;transform:translate(-50%,-50%);transition:left 1s,top 1s;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(10px,1.3vw,15px)}
+.door:disabled{opacity:1;color:#3a2230}
+.arrows{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.arrows button{font:inherit;font-size:22px;min-width:150px;min-height:64px;border:3px solid #e6c7d4;border-radius:16px;background:#fff;cursor:pointer;color:#3a2230}
+.arrows button b{font-size:30px;display:block}
+.seq{font-size:20px;color:#2f6b55;font-weight:700;margin:6px 0}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick button{font:inherit;background:#fff;border:3px solid #e6c7d4;border-radius:16px;padding:6px;cursor:pointer}
+.plan{position:relative;width:100%;aspect-ratio:4/3;background:linear-gradient(#bfe0f5 0 38%,#e9dfcf 38%);border-radius:10px;overflow:hidden}
+.plan img{position:absolute;transform:translate(-50%,-100%)}
+.plan .road{position:absolute;left:0;right:0;bottom:0;height:22%;background:#a9a39a}
+</style></head><body>
+<div id="sim">
+<div class="top"><h2>🧭 C'est où ? – simulation</h2><span class="stars" id="score">★ 0</span>
+<button class="btn alt" id="hintBtn">عربي ؟</button><button class="btn alt" id="restartTop">Rejouer</button></div>
+<div class="stage" id="stage"><img class="bg" id="bg" alt="">
+<div id="map"><svg class="roads" viewBox="0 0 160 90" preserveAspectRatio="none">
+<rect x="72" y="40" width="16" height="50" fill="#a9a39a"/><rect x="0" y="40" width="160" height="14" fill="#a9a39a"/>
+<path d="M80 88 V56" stroke="#fff" stroke-width=".8" stroke-dasharray="3 3"/><path d="M0 47 H160" stroke="#fff" stroke-width=".8" stroke-dasharray="3 3"/></svg>
+<div id="mapB"></div><div id="me">Toi</div></div>
+<div id="layer"></div>
+<div id="end"><h3>Bravo !</h3><div class="big" id="endStars"></div><p id="endTxt" style="font-size:24px"></p><p style="font-size:20px;direction:rtl">أحسنت! عرفت كيف تسأل عن الطريق في باريس.</p><button class="btn" id="replay">Rejouer</button></div>
+</div>
+<div class="panel" id="panel"></div>
+</div>
+<script>
+const IMG={"street": "i0.webp", "cinema": "i1.webp", "gare": "i2.webp", "banque": "i3.webp", "cafe": "i4.webp"};
+const DLG=[["Noura", "Bonjour, excusez-moi, où est le cinéma ?", "مرحبًا، عذرًا، أين السينما؟"], ["Le passant", "Le cinéma ? C'est tout droit, puis à gauche.", "السينما؟ إلى الأمام مباشرة، ثم إلى اليسار."], ["Noura", "Merci beaucoup.", "شكرًا جزيلًا."], ["Noura", "Bonjour, c'est où la gare ?", "مرحبًا، أين المحطة؟"], ["Le passant", "La gare est devant le café.", "المحطة أمام المقهى."], ["Noura", "Il est où le café ?", "وأين المقهى؟"], ["Le passant", "C'est à gauche, derrière la banque.", "إلى اليسار، خلف البنك."], ["Noura", "Merci, bonne journée !", "شكرًا، يومًا سعيدًا!"]]; // original Leçon 8 dialogue [speaker, fr, ar], order kept
+const VOC=[["le cinéma", "السينما"], ["la gare", "المحطة"], ["la banque", "البنك"], ["le café", "المقهى"], ["à droite", "إلى اليمين"], ["à gauche", "إلى اليسار"], ["tout droit", "إلى الأمام مباشرة"], ["devant", "أمام"], ["derrière", "خلف"], ["près d'ici", "قريب من هنا"]]; // original Leçon 8 vocabulary [fr, ar]
+const L=i=>({who:DLG[i][0],fr:DLG[i][1],ar:DLG[i][2]});
+const V=fr=>VOC.find(v=>v[0]===fr);
+// bubble anchors on the street scene, clear of all three faces (faces are in the top 30%)
+const POS={w:[44,40,'r'],me:[2,52]};
+let st,score,tries,hints=false,role='Noura';
+const $=id=>document.getElementById(id),lay=$('layer'),panel=$('panel');
+function pickVoice(){}
+
+function say(t,who){try{if(parent&&parent!==window&&typeof parent.simSay==='function'){parent.simSay(t,who);return;}if(window.simSay){window.simSay(t,who);return;}}catch(e){}}function pickVoice(){}
+function bubble(line,me,xy){const p=xy||POS[me?'me':'w'];const b=document.createElement('div');b.className='bub'+(me?' me':'')+(p[2]?' '+p[2]:'');b.style.left=p[0]+'%';b.style.top=p[1]+'%';
+ b.innerHTML=`<span class="who">${me?'Toi ('+line.who+')':line.who}</span>${line.fr} <button class="rep" aria-label="réécouter">🔊</button><span class="ar">${line.ar}</span>`;
+ b.querySelector('.rep').onclick=e=>{e.stopPropagation();say(line.fr,line.who||who)};lay.appendChild(b);say(line.fr,line.who||who);return b}
+function hot(txt,x,y,fn){const h=document.createElement('button');h.className='hot';h.textContent=txt;h.style.left=x+'%';h.style.top=y+'%';h.onclick=fn;lay.appendChild(h);return h}
+function setScore(){$('score').textContent='★ '+score}
+function info(h){panel.innerHTML=h}
+function head(q,qa){return `<p class="q">${q}<span class="qa">${qa}</span></p>`}
+function gain(){const p=tries===0?3:tries===1?2:1;score+=p;setScore();return p}
+function presque(extra){$('fb').innerHTML=`🙂 Presque ! Essaie encore.${extra||''} <span style="direction:rtl;display:inline-block">حاول مرة أخرى</span>`}
+function street(){$('map').style.display='none';$('bg').src=IMG.street;lay.innerHTML=''}
+/* steps: every question of the dialogue is its own step */
+const STEPS=[
+ {t:'choice',role:'Noura',q:"Tu es Noura. Tu cherches le cinéma. Tu dis au monsieur…",qa:"أنت في دور نورة وتبحث عن السينما. ماذا تقول للرجل؟",ok:0,bad:[5,7]},
+ {t:'route',pre:1,q:"Écoute le monsieur, puis touche les flèches dans l'ordre pour aller au cinéma.",qa:"استمع ثم اضغط الأسهم بالترتيب: إلى الأمام ثم إلى اليسار."},
+ {t:'choice',role:'Noura',q:"Le monsieur t'a aidée. Tu dis…",qa:"ساعدك الرجل. ماذا تقول؟",ok:2,bad:[5,3]},
+ {t:'choice',role:'Noura',q:"Maintenant, tu cherches la gare. Tu dis…",qa:"الآن تبحث عن المحطة. ماذا تقول؟",ok:3,bad:[0,6]},
+ {t:'plan',pre:4,q:"« La gare est devant le café. » Touche la bonne image.",qa:"المحطة أمام المقهى. اضغط على الصورة الصحيحة.",ok:'front'},
+ {t:'choice',role:'Noura',q:"Tu ne sais pas où est le café. Tu demandes…",qa:"لا تعرف أين المقهى. ماذا تسأل؟",ok:5,bad:[1,2]},
+ {t:'plan2',pre:6,q:"« C'est à gauche, derrière la banque. » Touche le café sur le plan.",qa:"إلى اليسار، خلف البنك. اضغط على المقهى في الخريطة."},
+ {t:'choice',role:'Noura',q:"Tu pars. Tu dis au revoir gentiment…",qa:"تغادر. ماذا تقول بلطف؟",ok:7,bad:[0,4]}
+];
+function start(){st=0;score=0;setScore();$('end').style.display='none';try{if(parent&&parent.simStop)parent.simStop()}catch(e){};street();
+ info(head("Tu es Noura. Tu es à Paris et tu cherches le cinéma et la gare. Touche le monsieur pour lui parler.","أنت في دور نورة. أنت في باريس وتبحث عن السينما والمحطة. اضغط على الرجل لتتكلم معه."));
+ hot('🗣️ Parler au monsieur',86,72,ask)}
+function ask(){const s=STEPS[st];tries=0;
+ if(s.t==='route')return route(s);if(s.t==='plan')return plan(s);if(s.t==='plan2')return plan2(s);
+ street();if(s.pre!=null)bubble(L(s.pre),false);
+ const opts=[s.ok,...s.bad].sort(()=>Math.random()-.5);
+ info(head(s.q,s.qa)+`<div class="chs">${opts.map(i=>`<button class="ch" data-i="${i}">${DLG[i][1]}<span class="ar">${DLG[i][2]}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(b.disabled)return;const i=+b.dataset.i;
+  if(i!==s.ok){tries++;b.classList.add('bad');b.disabled=true;presque();return}
+  b.classList.add('ok');panel.querySelectorAll('.ch').forEach(x=>x.disabled=true);$('fb').textContent='✓ Très bien ! +'+gain()+' ★';
+  lay.innerHTML='';bubble(L(s.ok),true);setTimeout(next,2600)})}
+function next(){st++;if(st>=STEPS.length)return finish();ask()}
+function done(){$('fb').textContent='✓ Très bien ! +'+gain()+' ★';setTimeout(next,2400)}
+/* map: tout droit, puis à gauche */
+function bld(k,x,y){return `<div class="bld" style="left:${x}%;top:${y}%"><img src="${IMG[k]}" alt="">${V(NAME[k])[0]}</div>`}
+const NAME={cinema:'le cinéma',gare:'la gare',banque:'la banque',cafe:'le café'};
+function route(s){street();bubble(L(s.pre),false);
+ info(head("Écoute le monsieur…","استمع إلى الرجل…")+'<button class="btn" id="seeMap">🗺️ Voir le plan</button>');
+ $('seeMap').onclick=()=>{lay.innerHTML='';$('map').style.display='block';
+  $('mapB').innerHTML=bld('cinema',18,43)+bld('banque',68,43)+bld('gare',88,43)+bld('cafe',28,97);
+  const me=$('me');me.style.left='50%';me.style.top='92%';
+  const want=['tout droit','à gauche'];let got=0;
+  const btn=k=>{const v=V(k);return `<button data-k="${k}"><b>${{'tout droit':'⬆️','à gauche':'⬅️','à droite':'➡️'}[k]}</b>${v[0]}<span class="ar" style="display:block;font-size:15px;direction:rtl">${v[1]}</span></button>`};
+  const paint=()=>info(head(s.q,s.qa)+`<div class="seq">« ${DLG[s.pre][1]} »</div><div class="arrows">${['à gauche','tout droit','à droite'].map(btn).join('')}</div><div class="fb" id="fb"></div>`);
+  paint();
+  const bind=()=>panel.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;say(k);
+   if(k!==want[got]){tries++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);presque(got?' Maintenant… à gauche !':' D\'abord : tout droit.');return}
+   got++;b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),600);
+   if(got===1){me.style.top='52%';$('fb').textContent='✓ Tout droit !'}
+   else{me.style.left='22%';panel.querySelectorAll('.arrows button').forEach(x=>x.disabled=true);$('fb').textContent='✓ Voilà le cinéma !';setTimeout(()=>{$('map').style.display='none';done()},1300)}});
+  bind()}}
+/* plan pictures: front / behind / right */
+function scene(a,b,mode){ // a = gare, b = café
+ const big='width:44%;z-index:2',small='width:30%;z-index:1';
+ if(mode==='front')return `<div class="plan"><div class="road"></div><img src="${IMG[b]}" style="left:50%;top:62%;${small}"><img src="${IMG[a]}" style="left:50%;top:99%;${big}"></div>`;
+ if(mode==='behind')return `<div class="plan"><div class="road"></div><img src="${IMG[a]}" style="left:50%;top:62%;${small}"><img src="${IMG[b]}" style="left:50%;top:99%;${big}"></div>`;
+ return `<div class="plan"><div class="road"></div><img src="${IMG[b]}" style="left:27%;top:90%;width:40%"><img src="${IMG[a]}" style="left:73%;top:90%;width:40%"></div>`}
+function plan(s){street();bubble(L(s.pre),false);
+ const modes=['behind','front','right'];
+ info(head(s.q,s.qa)+`<div class="pick">${modes.map(m=>`<button data-m="${m}">${scene('gare','cafe',m)}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ panel.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+  if(b.dataset.m!==s.ok){tries++;b.classList.add('bad');b.disabled=true;presque(' La gare est <b>devant</b> le café.');return}
+  b.classList.add('ok');panel.querySelectorAll('.pick button').forEach(x=>x.disabled=true);say(V('devant')[0]);done()})}
+/* plan 2: café à gauche, derrière la banque – tap the hidden building */
+function plan2(s){street();bubble(L(s.pre),false);
+ info(head("Écoute…","استمع…")+'<button class="btn" id="seeMap">🗺️ Voir le plan</button>');
+ $('seeMap').onclick=()=>{lay.innerHTML='';$('map').style.display='block';const me=$('me');me.style.left='50%';me.style.top='88%';
+  // 4 hidden doors: left-behind-bank (café), left-front, right-behind, right-front
+  const spots=[['cafe',18,14,1],['x1',50,14,0],['x2',115/1.6+40,14,0],['x3',110,96,0]];
+  $('mapB').innerHTML=`<div class="bld" style="left:22%;top:97%"><img src="${IMG.banque}" alt="">${V('la banque')[0]}</div>`+
+   [['L',22,43],['R',78,43],['RF',78,97]].map(p=>`<button class="bld door" data-k="${p[0]}" style="left:${p[1]}%;top:${p[2]}%;font:inherit;font-size:clamp(14px,2vw,22px);cursor:pointer;border:3px dashed #c96f93;min-height:60px">❓</button>`).join('');
+  bubble(L(s.pre),false,[40,62]);
+  info(head(s.q,s.qa)+`<div class="fb" id="fb"></div>`);
+  document.querySelectorAll('.door').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+   if(b.dataset.k!=='L'){tries++;b.disabled=true;b.style.borderColor='#e07a5f';b.textContent='✗';presque(' À gauche, derrière la banque.');return}
+   b.innerHTML=`<img src="${IMG.cafe}" alt="">${V('le café')[0]}`;b.style.border='3px solid #3a9a6a';say('le café');document.querySelectorAll('.door').forEach(x=>x.disabled=true);
+   setTimeout(()=>{$('map').style.display='none';done()},1400)})}}
+function finish(){street();lay.innerHTML='';setTimeout(()=>{const max=STEPS.length*3;$('endStars').textContent='★ '+score+' / '+max;$('endTxt').textContent=score>=max-2?'Excellent ! Tu trouves ton chemin à Paris !':'Bien joué ! Rejoue pour gagner toutes les étoiles.';$('end').style.display='flex';info('<p class="q">Fin de la simulation.</p>')},800)}
+$('replay').onclick=start;$('restartTop').onclick=start;
+$('hintBtn').onclick=()=>{hints=!hints;document.body.classList.toggle('hints',hints)};
+start();
+</script></body></html>
