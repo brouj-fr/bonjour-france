@@ -361,7 +361,7 @@ function playDlg(n){stopDlg();const run=dlgRun,l=L.find(x=>x.n==n),names=Object.
  const pitches=[1.04,0.94,1.12];
  const step=()=>{if(run!=dlgRun)return;document.querySelectorAll('#lines'+n+' .line').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.who').forEach(x=>x.classList.remove('talk'));
   if(i>=l.dlg.length){$('#bub'+n).classList.remove('show');star();return;}
-  const d=l.dlg[i],ln=document.querySelector(`#lines${n} .line[data-i="${i}"]`),wi=names.indexOf(d[0]);ln.classList.add('on');ln.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const d=l.dlg[i],ln=document.querySelector(`#lines${n} .line[data-i="${i}"]`),wi=names.indexOf(d[0]);ln.classList.add('on');/* no auto-scroll during playback: highlight only */
   const who=document.getElementById('p'+n+'_'+wi);who&&who.classList.add('talk');const bub=$('#bub'+n);
   const toks=d[1].split(' ');bub.innerHTML=`<b>${esc(d[0])}</b><span lang="fr" dir="ltr">${toks.map(w=>`<i>${esc(w)}</i>`).join(' ')}</span><em class="ar">${esc(d[2])}</em>`;bub.className='bubble show '+(wi==0?'l':'r');
   const ws=[...bub.querySelectorAll('i')];const spoken=ws.map((w,j)=>sanitize(w.textContent)?j:-1).filter(j=>j>=0);
