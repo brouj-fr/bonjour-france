@@ -149,7 +149,7 @@ html .stage .bubble.show{opacity:1;transform:none!important}
 html .stage .bubble:after{display:block!important;content:'';position:absolute;bottom:-9px;left:var(--tail,50%);width:16px;height:16px;background:rgba(255,253,246,.98);border:2.5px solid #14213d;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 html .stage .bubble:before{display:none!important}
 html .stage .bubble b{font-size:.62em!important}
-@media(max-width:600px){html .stage .bubble{max-width:90%!important;font-size:12.5px!important;padding:6px 10px!important}}
+@media(max-width:600px){html .stage .bubble{max-width:92%!important;font-size:12.5px!important;padding:6px 10px!important;line-height:1.3!important;overflow-wrap:anywhere}}
 .cscene .bfk{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none;z-index:1}
 .cscene .bfk.on{opacity:1}
 .cscene .bfk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
@@ -163,3 +163,93 @@ html .stage .bubble b{font-size:.62em!important}
 #imSim .imbar{position:absolute;top:8px;right:10px;left:auto;z-index:50;background:transparent!important;padding:0!important}
 #imSim .imbar b{display:none}
 #imSim .imbar button{min-height:34px!important;min-width:0!important;padding:4px 14px!important;font-size:14px;border-radius:10px!important;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* ===== Mobile layout + reduced motion: no overlapping pins ===== */
+html.bf-gate,html.bf-gate body,html.bf-sims,html.bf-sims body{overflow:hidden!important}
+html.bf-gate,html.bf-livre,html.bf-sims,html.bf-app{overflow-x:hidden}
+#bf-home,#bf-sims,#bf-livre{max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.bf-btn,.bf-stations button,.bf-man{max-width:100%}
+img,video{max-width:100%}
+
+@media (max-width:900px){
+  .bf-top{position:sticky;top:0;z-index:8;flex-wrap:wrap;gap:8px;padding:10px 12px;background:rgba(12,28,52,.94)}
+  #bf-home .bf-top,#bf-sims .bf-top{position:sticky}
+  #bf-home .hero{padding:18px 16px 0}
+  #bf-home h1{font-size:clamp(28px,10vw,48px)}
+  #bf-home .lead{font-size:15px;padding:0 8px}
+  #bf-home .doors{grid-template-columns:1fr;padding:0 16px;margin-top:20px;gap:14px}
+  .bf-door{min-height:180px}
+  #bf-home .foot{grid-template-columns:1fr;padding:16px}
+  .bf-tools{flex:1 1 auto;justify-content:flex-end}
+  .bf-credit{white-space:normal;max-width:calc(100vw - 24px);line-height:1.35}
+  #bf-sims .intro{padding:16px}
+  #bf-sims h1{font-size:clamp(28px,8vw,40px)}
+  .bf-grid{grid-template-columns:1fr 1fr;padding:8px 16px 28px;gap:10px}
+  .bf-scard{min-height:140px}
+}
+@media (max-width:420px){.bf-grid{grid-template-columns:1fr}}
+
+@media (max-width:900px){
+  html.bf-livre #bf-track{height:auto!important}
+  html.bf-livre #bf-pin{position:relative!important;inset:auto!important;height:auto!important;overflow:visible!important;z-index:1;display:flex;flex-direction:column;background:#0c1c34}
+  html.bf-livre #bf-livre .bf-top,html.bf-livre .bf-top{position:sticky;top:0;background:rgba(12,28,52,.96)}
+  html.bf-livre #bf-film{position:relative!important;inset:auto!important;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:contain;display:block;background:#000}
+  html.bf-livre #bf-grade{display:none}
+  html.bf-livre .bf-hint{position:relative;margin:8px 16px 0}
+  html.bf-livre .bf-caps{position:relative;left:auto;right:auto;bottom:auto;display:block;padding:10px 16px 4px}
+  html.bf-livre .bf-cap{opacity:1;visibility:visible;display:none}
+  html.bf-livre .bf-cap.on{display:block}
+  html.bf-livre .bf-station{display:none!important}
+  html.bf-livre .bf-rail-prog{position:relative;left:auto;right:auto;bottom:auto;margin:10px 16px}
+  html.bf-livre .bf-stations{position:relative;left:auto;right:auto;bottom:auto;padding:4px 12px 20px}
+  html.bf-livre .bf-credit{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 16px}
+}
+/* Mobile / reduced-motion: stacked film, not a fixed 1700vh pin */
+html.bf-simple-film #bf-track{height:auto!important}
+html.bf-simple-film #bf-pin{position:relative!important;inset:auto!important;height:auto!important;overflow:visible!important;z-index:1;display:flex;flex-direction:column;background:#0c1c34}
+html.bf-simple-film #bf-livre .bf-top{position:sticky;top:0;background:rgba(12,28,52,.96)}
+html.bf-simple-film #bf-film{position:relative!important;inset:auto!important;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:contain;display:block;background:#000}
+html.bf-simple-film #bf-grade{display:none}
+html.bf-simple-film .bf-hint{position:relative;margin:8px 16px 0;font-size:12px}
+html.bf-simple-film .bf-caps{position:relative;left:auto;right:auto;bottom:auto;display:block;padding:10px 16px 4px;pointer-events:none}
+html.bf-simple-film .bf-cap{opacity:1;visibility:visible;display:none;max-width:none}
+html.bf-simple-film .bf-cap.on{display:block}
+html.bf-simple-film .bf-station{display:none!important}
+html.bf-simple-film .bf-rail-prog{position:relative;left:auto;right:auto;bottom:auto;margin:10px 16px}
+html.bf-simple-film .bf-stations{position:relative;left:auto;right:auto;bottom:auto;justify-content:center;padding:4px 12px 20px}
+html.bf-simple-film #bf-livre .bf-credit{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 16px}
+
+@media (max-width:820px){
+  html.bf-lscroll #table,html.bf-app #table{inset:92px 0 56px!important;left:0!important;right:0!important}
+  html.bf-app header,html.bf-lscroll header{flex-wrap:wrap;row-gap:4px;padding:4px 6px!important}
+  .ls-hero{min-height:0;grid-template-columns:1fr;padding:3vh 5vw 7vh}
+  .ls-hero .num{font-size:clamp(56px,26vw,110px);top:0;left:4vw}
+  .ls-hero h1{font-size:clamp(28px,9vw,48px);overflow-wrap:anywhere}
+  .ls-hero .intro{font-size:16px}
+  .ls-sec{padding:6vh 5vw 6vh}
+  .ls-head .step{font-size:clamp(40px,12vw,72px)}
+  .ls-head h2{font-size:clamp(26px,7vw,44px)}
+  .ls-final{min-height:36vh;margin:3vh 4vw 8vh;border-radius:20px}
+  .ls,.ls-body,.stage,.cscene{max-width:100%;overflow-x:hidden}
+  html.bf-lscroll nav{bottom:48px!important;right:8px!important}
+}
+@media (max-width:900px){
+  .ls-rail, .bf-credit{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ls-art img,.ls-final img.ls-bg,.ls-hero h1 span,.ls-head h2 .w,.ls-sec[data-t="voc"] .card{will-change:auto}
+}
+
+@media (max-width:900px){
+  html.bf-livre #bf-pin .bf-credit,html.bf-livre .bf-hint,html.bf-simple-film #bf-pin .bf-credit,html.bf-simple-film .bf-hint{display:none!important}
+  html.bf-lscroll header,html.bf-app header{overflow:visible}
+  html.bf-livre>footer.foot,html.bf-sims>footer.foot{display:flex!important;position:relative;left:auto;right:auto;bottom:auto;margin:8px auto 16px;width:max-content;max-width:94vw}
+  html.bf-lscroll .tools,html.bf-app .tools,html.bf-lscroll .tabs,html.bf-app .tabs{
+    width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:8px;box-sizing:border-box
+  }
+  html.bf-lscroll .tools::-webkit-scrollbar,html.bf-app .tools::-webkit-scrollbar,
+  html.bf-lscroll .tabs::-webkit-scrollbar,html.bf-app .tabs::-webkit-scrollbar{display:none}
+  html.bf-lscroll #stars,html.bf-app #stars{flex:none;margin-inline-start:0}
+  html.bf-lscroll #table,html.bf-app #table{inset:118px 0 56px!important}
+  footer.foot.slim{flex-wrap:wrap;white-space:normal;max-width:100%;padding:6px 10px;box-sizing:border-box}
+}

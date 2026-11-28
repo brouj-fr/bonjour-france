@@ -1,5 +1,5 @@
 /* Relative-path PWA cache for Bonjour La France — school boards */
-var CACHE='blf-board-v12';
+var CACHE='blf-board-v14';
 var PRECACHE=[
   './',
   './index.html',
@@ -16,8 +16,8 @@ var PRECACHE=[
   './assets/js/bookview.js?v=8',
   './assets/js/board.js?v=7',
   './assets/js/menu.js?v=7',
-  './assets/css/lesson-scroll.css?v=1',
-  './assets/css/redesign.css?v=8',
+  './assets/css/lesson-scroll.css?v=3',
+  './assets/css/redesign.css?v=11',
   './assets/js/lesson-scroll.js?v=1',
   './assets/js/bf-audiofix.js?v=4',
   './assets/js/bf-i18n.js?v=2',
@@ -28,7 +28,7 @@ var PRECACHE=[
   './assets/vendor/page-flip/page-flip.browser.js',
   './assets/js/bookreader.js?v=5',
   './assets/css/bookreader.css?v=3',
-  './assets/js/redesign.js?v=6',
+  './assets/js/redesign.js?v=8',
   './assets/vendor/gsap.min.js',
   './assets/vendor/ScrollTrigger.min.js',
   './assets/vendor/lenis.min.js',
