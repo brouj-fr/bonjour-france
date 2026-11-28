@@ -75,13 +75,16 @@
     }
   }
 
-  /* ---- journey (Lenis + GSAP on desktop; simple stacked film on mobile) ---- */
+  /* ---- journey: ScrollTrigger scrub; Lenis on desktop only; tap-to-play if reduced-motion ---- */
   let journeyReady=false, lenis=null, st=null, reduce=false, tickId=0, tickerFn=null, filmBlob=null;
   function filmSrc(){
     const save=navigator.connection && navigator.connection.saveData;
     const mobile=matchMedia('(max-width:900px)').matches;
-    if(!save && !mobile) return 'assets/film/film-1600.mp4';
-    return 'assets/film/film-1080.mp4';
+    const small=matchMedia('(max-width:320px)').matches;
+    const lowMem=navigator.deviceMemory && navigator.deviceMemory<=2;
+    if(small || lowMem || save) return 'assets/film/film-720.mp4';
+    if(mobile) return 'assets/film/film-1080.mp4';
+    return 'assets/film/film-1600.mp4';
   }
   function bindFilmFallback(video){
     if(!video || video._bfFilmFb) return; video._bfFilmFb=1;
@@ -93,11 +96,10 @@
     });
   }
   function simpleFilm(){
-    return matchMedia('(max-width:900px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function lowPower(){
-    return simpleFilm()
-      || !!(navigator.connection && navigator.connection.saveData)
+    return !!(navigator.connection && navigator.connection.saveData)
       || (navigator.deviceMemory && navigator.deviceMemory<=4)
       || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4);
   }
@@ -117,51 +119,70 @@
     }
     video.src=src; video.load();
   }
+  function setProg(p){
+    const el=$('bf-prog'); if(!el) return;
+    el.style.setProperty('--p', (p*100)+'%');
+  }
+  function captions(t){
+    document.querySelectorAll('.bf-cap').forEach(function(c){
+      const a=+c.dataset.from, b=+c.dataset.to;
+      c.classList.toggle('on', t>=a && t<b);
+    });
+    let lesson=0;
+    document.querySelectorAll('.bf-station').forEach(function(c){
+      const a=+c.dataset.from, b=+c.dataset.to;
+      const on=t>=a && t<b;
+      c.classList.toggle('on', on);
+      if(on){
+        const m=(c.getAttribute('onclick')||'').match(/bfLesson\((\d+)\)/);
+        if(m) lesson=+m[1];
+      }
+    });
+    document.querySelectorAll('.bf-stations button').forEach(function(b){
+      b.classList.toggle('on', lesson && +b.dataset.n===lesson);
+    });
+  }
   function startJourney(){
     const video=$('bf-film');
     if(!video) return;
     const r=document.documentElement;
     reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const simple=simpleFilm();
+    const mobile=matchMedia('(max-width:900px)').matches;
     r.classList.toggle('bf-simple-film', simple);
     video.setAttribute('playsinline',''); video.setAttribute('webkit-playsinline','');
-    video.muted=true; video.preload=simple?'metadata':'auto';
+    video.muted=true;
+    video.preload=simple?'metadata':'auto';
     assignFilm(video, filmSrc());
     if(simple){
       stopJourney(true);
       try{ video.pause(); video.controls=true; }catch(e){}
       return;
     }
+    try{ video.controls=false; video.pause(); }catch(e){}
     if(journeyReady){ if(st) st.refresh(); return; }
-    if(lowPower() || !window.gsap || !window.ScrollTrigger || !window.Lenis){
+    if(!window.gsap || !window.ScrollTrigger){
       fallbackScrub(video);
       journeyReady=true;
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
-    lenis=new Lenis({duration:1.05, smoothWheel:true, syncTouch:false});
-    lenis.on('scroll', ScrollTrigger.update);
-    tickerFn=function(t){ if(lenis) lenis.raf(t*1000); };
-    gsap.ticker.add(tickerFn);
+    const useLenis=!mobile && !reduce && !lowPower() && window.Lenis;
+    if(useLenis){
+      lenis=new Lenis({duration:1.05, smoothWheel:true, syncTouch:false});
+      lenis.on('scroll', ScrollTrigger.update);
+      tickerFn=function(t){ if(lenis) lenis.raf(t*1000); };
+      gsap.ticker.add(tickerFn);
+    }
     let target=0, seeking=false, last=-1, seekT=0;
     st=ScrollTrigger.create({
       trigger:'#bf-track', start:'top top', end:'bottom bottom',
       onUpdate:function(s){
         target=s.progress;
-        if($('bf-prog')) $('bf-prog').style.width=(s.progress*100)+'%';
+        setProg(s.progress);
         const hint=$('bf-hint'); if(hint) hint.style.opacity=s.progress>0.03?0:1;
       }
     });
-    function captions(t){
-      document.querySelectorAll('.bf-cap').forEach(function(c){
-        const a=+c.dataset.from, b=+c.dataset.to;
-        c.classList.toggle('on', t>=a && t<b);
-      });
-      document.querySelectorAll('.bf-station').forEach(function(c){
-        const a=+c.dataset.from, b=+c.dataset.to;
-        c.classList.toggle('on', t>=a && t<b);
-      });
-    }
     function tick(){
       tickId=0;
       if(!document.documentElement.classList.contains('bf-livre') || document.documentElement.classList.contains('bf-simple-film')) return;
@@ -207,10 +228,9 @@
         const el=$('bf-track'); if(!el) return;
         const max=el.offsetHeight-innerHeight;
         const p=Math.max(0, Math.min(1, -el.getBoundingClientRect().top/Math.max(1,max)));
-        if($('bf-prog')) $('bf-prog').style.width=(p*100)+'%';
+        setProg(p);
         const t=p*FILM;
-        document.querySelectorAll('.bf-cap').forEach(function(c){ c.classList.toggle('on', t>=+c.dataset.from && t<+c.dataset.to); });
-        document.querySelectorAll('.bf-station').forEach(function(c){ c.classList.toggle('on', t>=+c.dataset.from && t<+c.dataset.to); });
+        captions(t);
         const now=performance.now();
         if(video.readyState>=2 && !seeking && now-seekT>=80){
           const want=Math.max(0, Math.min(FILM-0.04, t));
@@ -232,6 +252,7 @@
       LESSONS.forEach(l=>{
         const b=document.createElement('button');
         b.type='button';
+        b.dataset.n=l.n;
         b.textContent=l.n+'. '+l.t;
         b.onclick=()=>bfLesson(l.n);
         rail.appendChild(b);

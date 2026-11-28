@@ -15,7 +15,8 @@ html.bf-gate,html.bf-livre,html.bf-sims{background:var(--ink)}
 #bf-livre{display:none;position:relative;z-index:40;background:var(--ink);color:var(--cream);font-family:var(--ui);direction:ltr;text-align:left}
 html.bf-gate #bf-home,html.bf-sims #bf-sims{display:block}
 html.bf-livre #bf-livre{display:block}
-html.bf-livre,html.bf-livre body{height:auto!important;max-height:none!important;overflow:auto!important;overflow-x:hidden!important}
+html.bf-livre{height:auto!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important}
+html.bf-livre body{height:auto!important;max-height:none!important;overflow:visible!important}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 
@@ -77,7 +78,7 @@ html.lenis,html.lenis body{height:auto}
 .bf-station b{display:block;font-family:var(--fr);font-style:italic;font-size:18px}
 .bf-station em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--gold-hi);margin-top:2px}
 .bf-rail-prog{position:absolute;left:24px;right:24px;bottom:58px;height:3px;background:rgba(251,247,238,.2);border-radius:99px;overflow:hidden}
-.bf-rail-prog>i{display:block;height:100%;width:0;background:var(--gold)}
+.bf-rail-prog>i{display:block;height:100%;width:var(--p,0%);background:var(--gold)}
 .bf-stations{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .bf-stations button{appearance:none;border:1px solid rgba(251,247,238,.2);background:rgba(12,28,52,.55);color:var(--cream);border-radius:99px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--ui)}
 .bf-stations button:hover,.bf-stations button:focus-visible{border-color:var(--gold-hi);color:var(--gold-hi)}
@@ -167,13 +168,13 @@ html .stage .bubble b{font-size:.62em!important}
 /* ===== Mobile layout + reduced motion: no overlapping pins ===== */
 html.bf-gate,html.bf-gate body,html.bf-sims,html.bf-sims body{overflow:hidden!important}
 html.bf-gate,html.bf-livre,html.bf-sims,html.bf-app{overflow-x:hidden}
-#bf-home,#bf-sims,#bf-livre{max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#bf-home,#bf-sims{max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#bf-livre{max-width:100%}
 .bf-btn,.bf-stations button,.bf-man{max-width:100%}
 img,video{max-width:100%}
 
 @media (max-width:900px){
-  .bf-top{position:sticky;top:0;z-index:8;flex-wrap:wrap;gap:8px;padding:10px 12px;background:rgba(12,28,52,.94)}
-  #bf-home .bf-top,#bf-sims .bf-top{position:sticky}
+  #bf-home .bf-top,#bf-sims .bf-top{position:sticky;top:0;z-index:8;flex-wrap:wrap;gap:8px;padding:10px 12px;background:rgba(12,28,52,.94)}
   #bf-home .hero{padding:18px 16px 0}
   #bf-home h1{font-size:clamp(28px,10vw,48px)}
   #bf-home .lead{font-size:15px;padding:0 8px}
@@ -189,35 +190,80 @@ img,video{max-width:100%}
 }
 @media (max-width:420px){.bf-grid{grid-template-columns:1fr}}
 
+/* Mobile scroll journey: sticky pin, compact caption, side rail, horizontal pills */
 @media (max-width:900px){
-  html.bf-livre #bf-track{height:auto!important}
-  html.bf-livre #bf-pin{position:relative!important;inset:auto!important;height:auto!important;overflow:visible!important;z-index:1;display:flex;flex-direction:column;background:#0c1c34}
-  html.bf-livre #bf-livre .bf-top,html.bf-livre .bf-top{position:sticky;top:0;background:rgba(12,28,52,.96)}
-  html.bf-livre #bf-film{position:relative!important;inset:auto!important;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:contain;display:block;background:#000}
-  html.bf-livre #bf-grade{display:none}
-  html.bf-livre .bf-hint{position:relative;margin:8px 16px 0}
-  html.bf-livre .bf-caps{position:relative;left:auto;right:auto;bottom:auto;display:block;padding:10px 16px 4px}
-  html.bf-livre .bf-cap{opacity:1;visibility:visible;display:none}
-  html.bf-livre .bf-cap.on{display:block}
-  html.bf-livre .bf-station{display:none!important}
-  html.bf-livre .bf-rail-prog{position:relative;left:auto;right:auto;bottom:auto;margin:10px 16px}
-  html.bf-livre .bf-stations{position:relative;left:auto;right:auto;bottom:auto;padding:4px 12px 20px}
-  html.bf-livre .bf-credit{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 16px}
+  html.bf-livre:not(.bf-simple-film) #bf-track{height:1700vh!important}
+  html.bf-livre:not(.bf-simple-film) #bf-pin{
+    position:fixed!important;inset:0!important;width:100%;
+    height:100vh;height:100svh;overflow:hidden!important;z-index:41;display:block;background:#000
+  }
+  html.bf-livre:not(.bf-simple-film) #bf-film{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    max-width:none;object-fit:cover;display:block;background:#000
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-top{
+    position:absolute;top:0;left:0;right:0;z-index:6;flex-wrap:wrap;align-items:center;gap:6px 8px;
+    padding:8px 10px 10px;background:linear-gradient(180deg,rgba(12,28,52,.94),rgba(12,28,52,.35) 80%,transparent)
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-brand{gap:8px;min-width:0;flex:1 1 auto}
+  html.bf-livre:not(.bf-simple-film) .bf-brand img{width:32px;height:32px}
+  html.bf-livre:not(.bf-simple-film) .bf-brand b{font-size:14px;white-space:nowrap}
+  html.bf-livre:not(.bf-simple-film) .bf-brand small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.bf-livre:not(.bf-simple-film) .bf-tools{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;justify-content:flex-end;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  html.bf-livre:not(.bf-simple-film) .bf-tools::-webkit-scrollbar{display:none}
+  html.bf-livre:not(.bf-simple-film) .bf-btn{padding:6px 8px;font-size:11px;flex:none}
+  html.bf-livre:not(.bf-simple-film) .bf-hint{display:none}
+  /* station CTA under the two-row header, compact, leaves room for the side rail */
+  html.bf-livre:not(.bf-simple-film) .bf-station{
+    left:10px;right:28px;top:108px;bottom:auto;padding:8px 10px 8px 8px;gap:8px;border-radius:16px
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-station .num{width:32px;height:32px;font-size:16px}
+  html.bf-livre:not(.bf-simple-film) .bf-station b{font-size:15px}
+  html.bf-livre:not(.bf-simple-film) .bf-station small{font-size:9px}
+  html.bf-livre:not(.bf-simple-film) .bf-station em{font-size:12px;margin-top:0}
+  /* one compact caption card above the pills */
+  html.bf-livre:not(.bf-simple-film) .bf-caps{
+    left:10px;right:28px;bottom:48px;padding:0;justify-items:stretch
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-cap{
+    background:rgba(12,28,52,.84);border:1px solid rgba(212,175,85,.4);border-radius:14px;
+    padding:8px 12px;max-width:none;text-align:left
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-cap .k{font-size:10px;margin-bottom:2px}
+  html.bf-livre:not(.bf-simple-film) .bf-cap h2{font-size:16px;line-height:1.25}
+  /* vertical progress rail on the right */
+  html.bf-livre:not(.bf-simple-film) .bf-rail-prog{
+    left:auto;right:8px;top:108px;bottom:48px;width:3px;height:auto
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-rail-prog>i{width:100%;height:var(--p,0%)}
+  /* horizontally scrollable lesson pills */
+  html.bf-livre:not(.bf-simple-film) .bf-stations{
+    left:8px;right:24px;bottom:8px;flex-wrap:nowrap;justify-content:flex-start;
+    overflow-x:auto;overflow-y:hidden;gap:6px;padding:0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none
+  }
+  html.bf-livre:not(.bf-simple-film) .bf-stations::-webkit-scrollbar{display:none}
+  html.bf-livre:not(.bf-simple-film) .bf-stations button{flex:none;white-space:nowrap;padding:6px 10px}
+  html.bf-livre:not(.bf-simple-film) .bf-stations button.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(12,28,52,.9)}
+  /* footer stays out of the pin; shown after the track */
+  html.bf-livre:not(.bf-simple-film) #bf-pin .bf-credit,html.bf-livre:not(.bf-simple-film) .bf-livre-end{display:none!important}
 }
-/* Mobile / reduced-motion: stacked film, not a fixed 1700vh pin */
+
+/* Reduced-motion only: stacked tap-to-play, stations still tappable */
 html.bf-simple-film #bf-track{height:auto!important}
 html.bf-simple-film #bf-pin{position:relative!important;inset:auto!important;height:auto!important;overflow:visible!important;z-index:1;display:flex;flex-direction:column;background:#0c1c34}
-html.bf-simple-film #bf-livre .bf-top{position:sticky;top:0;background:rgba(12,28,52,.96)}
+html.bf-simple-film #bf-livre .bf-top,html.bf-simple-film .bf-top{position:sticky;top:0;background:rgba(12,28,52,.96)}
 html.bf-simple-film #bf-film{position:relative!important;inset:auto!important;width:100%;height:auto!important;aspect-ratio:16/9;object-fit:contain;display:block;background:#000}
 html.bf-simple-film #bf-grade{display:none}
 html.bf-simple-film .bf-hint{position:relative;margin:8px 16px 0;font-size:12px}
 html.bf-simple-film .bf-caps{position:relative;left:auto;right:auto;bottom:auto;display:block;padding:10px 16px 4px;pointer-events:none}
 html.bf-simple-film .bf-cap{opacity:1;visibility:visible;display:none;max-width:none}
 html.bf-simple-film .bf-cap.on{display:block}
-html.bf-simple-film .bf-station{display:none!important}
+html.bf-simple-film .bf-station{position:relative!important;left:auto;right:auto;top:auto;bottom:auto;opacity:1;visibility:visible;pointer-events:auto;transform:none;display:flex;margin:8px 16px}
 html.bf-simple-film .bf-rail-prog{position:relative;left:auto;right:auto;bottom:auto;margin:10px 16px}
-html.bf-simple-film .bf-stations{position:relative;left:auto;right:auto;bottom:auto;justify-content:center;padding:4px 12px 20px}
-html.bf-simple-film #bf-livre .bf-credit{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 16px}
+html.bf-simple-film .bf-stations{position:relative;left:auto;right:auto;bottom:auto;justify-content:center;flex-wrap:wrap;padding:4px 12px 20px}
+html.bf-simple-film #bf-pin .bf-credit{display:none!important}
+html.bf-simple-film .bf-livre-end{display:flex;position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 16px}
+.bf-livre-end{display:none}
 
 @media (max-width:820px){
   html.bf-lscroll #table,html.bf-app #table{inset:92px 0 56px!important;left:0!important;right:0!important}
@@ -241,9 +287,9 @@ html.bf-simple-film #bf-livre .bf-credit{position:relative;left:auto;right:auto;
 }
 
 @media (max-width:900px){
-  html.bf-livre #bf-pin .bf-credit,html.bf-livre .bf-hint,html.bf-simple-film #bf-pin .bf-credit,html.bf-simple-film .bf-hint{display:none!important}
+  html.bf-simple-film #bf-pin .bf-credit,html.bf-simple-film .bf-hint{display:none!important}
   html.bf-lscroll header,html.bf-app header{overflow:visible}
-  html.bf-livre>footer.foot,html.bf-sims>footer.foot{display:flex!important;position:relative;left:auto;right:auto;bottom:auto;margin:8px auto 16px;width:max-content;max-width:94vw}
+  html.bf-sims>footer.foot,html.bf-simple-film>footer.foot{display:flex!important;position:relative;left:auto;right:auto;bottom:auto;margin:8px auto 16px;width:max-content;max-width:94vw}
   html.bf-lscroll .tools,html.bf-app .tools,html.bf-lscroll .tabs,html.bf-app .tabs{
     width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:8px;box-sizing:border-box
   }
