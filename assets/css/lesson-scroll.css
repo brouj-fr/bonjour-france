@@ -78,7 +78,7 @@ body:not(.showAr) .ls .arh,body:not(.showAr) .ls .ar3{display:none}
 @media (max-width:820px){.ls-hero{grid-template-columns:1fr;padding:6vh 6vw 12vh}.ls-head{grid-template-columns:1fr}.ls-head .help{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.ls-scroll i{animation:none}}
 
-/* Slim per-page footer: logo + منهج المسارات + Préparé par */
+/* Slim per-page footer: logo + نظام المسارات + Préparé par */
 footer.foot.slim{display:flex;align-items:center;justify-content:center;gap:14px;font:600 13px LVAr,Tajawal,sans-serif}
 footer.foot.slim img{width:20px;height:20px;border-radius:7px;background:#fff;padding:2px;object-fit:contain}
 footer.foot.slim .sep{opacity:.5}

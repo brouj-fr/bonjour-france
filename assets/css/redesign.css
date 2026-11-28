@@ -116,7 +116,7 @@ html.bf-app .ctrl button,html.bf-app .svall{font-weight:700}
 @media (prefers-reduced-motion:reduce){
   .bf-hint{display:none}
 }
-/* slim per-page credit: logo + منهج المسارات + Préparé par (names/approvals only on home & about) */
+/* slim per-page credit: logo + نظام المسارات + Préparé par (names/approvals only on home & about) */
 .bf-credit{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:rgba(12,28,52,.72);color:#e9edf5;font:600 12px LVAr,Tajawal,sans-serif;white-space:nowrap;backdrop-filter:blur(6px)}
 .bf-credit img{width:18px;height:18px;border-radius:5px;background:#fff;padding:1px}
 .bf-credit.static{position:relative;left:auto;bottom:auto;transform:none;margin:26px auto 18px;width:max-content;max-width:94vw}
