@@ -499,7 +499,7 @@
     if(!box){
       box=document.createElement('div');
       box.id='imSim';
-      box.innerHTML='<div class="imbar"><b>🎬 Simulation · المحاكاة</b><button type="button" id="imSimX">إغلاق</button></div><iframe id="imSimF" title="Simulation" allow="autoplay"></iframe>';
+      box.innerHTML='<div class="imbar"><b>Simulation</b><button type="button" id="imSimX" aria-label="Fermer · إغلاق">✕ Fermer</button></div><iframe id="imSimF" title="Simulation" allow="autoplay"></iframe>';
       document.body.appendChild(box);
       document.getElementById('imSimX').onclick=function(){
         try{ window.simStop(); }catch(e){}

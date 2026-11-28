@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="assets/css/base.css?v=7">
 <link rel="stylesheet" href="assets/css/board.css?v=7">
 <link rel="stylesheet" href="assets/css/menu.css?v=7">
+<link rel="stylesheet" href="assets/css/lesson-scroll.css?v=1">
+<link rel="stylesheet" href="assets/css/bookreader.css?v=3">
+<link rel="stylesheet" href="assets/css/redesign.css?v=8">
+<script>document.documentElement.classList.add("bf-gate");</script>
 </head>
 <body>
 <div id="prog"><div id="bar"></div></div>
@@ -29,18 +33,194 @@
 <button class="ib wide" data-tip="وضع المعلمة للسبورة" aria-label="وضع المعلمة" onclick="tgl('teacher',this)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">المعلمة</span></button>
 <button id="ansBtn" class="ib" data-tip="إظهار الإجابات" aria-label="إظهار الإجابات" onclick="toggleAns(this)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 <span id="stars" aria-live="polite">⭐ 0</span></div></header>
+
+<!-- Redesign shell: home + voyage + simulations. Existing book UI stays below. -->
+<div id="bf-home" lang="fr" dir="ltr">
+  <img class="bg" src="assets/film/poster.jpg" alt="">
+  <div class="veil"></div>
+  <div class="bf-top">
+    <div class="bf-brand"><img src="assets/img/logo.webp" alt=""><div><b>Bonjour La France</b><small>Ahmad et Noura à Paris</small></div></div>
+    <div class="bf-tools">
+      <button class="bf-btn" data-bf-ar type="button" onclick="bfToggleAr(this)" title="Traduction arabe facultative" aria-label="Traduction arabe facultative"><span class="gl">ع</span> Traduction</button>
+      <button class="bf-btn" type="button" onclick="bfFlex()" title="Séances Flex">Flex</button>
+      <button class="bf-btn" type="button" onclick="bfBook()" title="Pages du manuel officiel, 16 à 39">Le manuel</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="kicker">Pour les élèves de l'option français</div>
+    <h1>Bonjour La France</h1>
+    <p class="lead">Le voyage d'Ahmad et Noura, et une simulation pour chaque leçon. La traduction et Flex sont facultatifs.</p>
+  </div>
+  <div class="doors">
+    <button class="bf-door" type="button" onclick="bfLivre()">
+      <img src="assets/film/poster.jpg" alt="">
+      <div class="shade"></div>
+      <div class="lab"><i>12 leçons · à défiler</i><b>Le livre</b><p>Le voyage d'Ahmad et Noura, de la terrasse au projet final : 12 leçons.</p></div>
+    </button>
+    <button class="bf-door" type="button" onclick="bfSims()">
+      <img src="assets/img/scenes/3.webp" alt="">
+      <div class="shade"></div>
+      <div class="lab"><i>Une par leçon</i><b>Simulations</b><p>Rejouer le dialogue de chaque leçon, en scène.</p></div>
+    </button>
+  </div>
+  <div class="foot">
+    <button class="bf-man" type="button" onclick="bfBook()">
+      <img src="assets/book/l3/p021.webp" alt="Page du manuel">
+      <div><small>Pages 16 à 39</small><b>Le manuel officiel</b><small>Feuilletez le livre du cours (pas un nouveau lien).</small></div>
+    </button>
+    <div class="bf-cred">
+      <b>وزارة التربية</b> · منطقة حولي التعليمية · ثانوية سلوى - نظام المسارات<br>
+      مدير إدارة التوجيه الفني للغة الفرنسية: أ. أنوار عيسى الرضوان<br>
+      الموجه الفني: أ. وفاء العلي · مديرة المدرسة: أ. شريفة الصقر<br>
+      إعداد المعلمة: أ. بروج م. شعيب · 2026 / 2027
+    </div>
+    <div class="bf-about">
+      <span lang="fr">FRE101 · Bonjour La France — Le livre vivant</span>
+      <button type="button" onclick="bfAbout()">À propos du livre et du site</button>
+      <span lang="fr">S'ouvre sur le tableau (index.html, hors ligne) et en ligne à la même adresse.</span>
+    </div>
+  </div>
+</div>
+
+<div id="bf-livre" lang="fr" dir="ltr">
+  <div id="bf-track">
+    <div id="bf-pin">
+      <video id="bf-film" muted playsinline preload="auto" poster="assets/film/poster.jpg"></video>
+      <div id="bf-grade"></div>
+      <div class="bf-top">
+        <div class="bf-brand"><img src="assets/img/logo.webp" alt=""><div><b>Bonjour La France</b><small>Le livre · voyage à défiler</small></div></div>
+        <div class="bf-tools">
+          <span class="bf-hint" id="bf-hint">Faites défiler ↓</span>
+          <button class="bf-btn" data-bf-ar type="button" onclick="bfToggleAr(this)" aria-label="Traduction arabe facultative"><span class="gl">ع</span> Traduction</button>
+          <button class="bf-btn" type="button" onclick="bfFlex()">Flex</button>
+          <button class="bf-btn" type="button" onclick="bfBook()">Le manuel</button>
+          <button class="bf-btn" type="button" onclick="bfHome()">Accueil</button>
+        </div>
+      </div>
+      <button class="bf-station" type="button" data-from="0" data-to="3.0" onclick="bfLesson(1)">
+        <span class="num">1</span>
+        <span class="tx"><small>Station 1 sur 12</small><b>Leçon 1 · Bienvenue</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="4.5" data-to="9.6" onclick="bfLesson(2)">
+        <span class="num">2</span>
+        <span class="tx"><small>Station 2 sur 12</small><b>Leçon 2 · Salut</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="16.3" data-to="20.6" onclick="bfLesson(3)">
+        <span class="num">3</span>
+        <span class="tx"><small>Station 3 sur 12</small><b>Leçon 3 · À l'aéroport</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="23.8" data-to="27.6" onclick="bfLesson(4)">
+        <span class="num">4</span>
+        <span class="tx"><small>Station 4 sur 12</small><b>Leçon 4 · Dans un taxi</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="30.8" data-to="35.6" onclick="bfLesson(5)">
+        <span class="num">5</span>
+        <span class="tx"><small>Station 5 sur 12</small><b>Leçon 5 · À l'hôtel</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="38.8" data-to="43.6" onclick="bfLesson(6)">
+        <span class="num">6</span>
+        <span class="tx"><small>Station 6 sur 12</small><b>Leçon 6 · Dans un café</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="46.8" data-to="51.6" onclick="bfLesson(7)">
+        <span class="num">7</span>
+        <span class="tx"><small>Station 7 sur 12</small><b>Leçon 7 · Au restaurant</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="54.8" data-to="59.6" onclick="bfLesson(8)">
+        <span class="num">8</span>
+        <span class="tx"><small>Station 8 sur 12</small><b>Leçon 8 · C'est où ?</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="62.8" data-to="67.6" onclick="bfLesson(9)">
+        <span class="num">9</span>
+        <span class="tx"><small>Station 9 sur 12</small><b>Leçon 9 · Se déplacer</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="70.8" data-to="75.6" onclick="bfLesson(10)">
+        <span class="num">10</span>
+        <span class="tx"><small>Station 10 sur 12</small><b>Leçon 10 · Visiter Paris</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="78.8" data-to="83.6" onclick="bfLesson(11)">
+        <span class="num">11</span>
+        <span class="tx"><small>Station 11 sur 12</small><b>Leçon 11 · Activités de révision</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <button class="bf-station" type="button" data-from="86.8" data-to="90.9" onclick="bfLesson(12)">
+        <span class="num">12</span>
+        <span class="tx"><small>Station 12 sur 12</small><b>Leçon 12 · Projet</b><em>Entrer dans la leçon →</em></span>
+      </button>
+      <div class="bf-caps">
+        <div class="bf-cap" data-from="0" data-to="3.0"><span class="k">Leçon 1 · Bienvenue</span><h2>Ahmad et Noura arrivent à Paris.</h2></div>
+        <div class="bf-cap" data-from="3.0" data-to="4.5"><span class="k">En route</span><h2>Une promenade dans Paris…</h2></div>
+        <div class="bf-cap" data-from="4.5" data-to="9.6"><span class="k">Leçon 2 · Salut</span><h2>Salut ! Moi, c'est Julien.</h2></div>
+        <div class="bf-cap" data-from="9.6" data-to="16.3"><span class="k">Le hall d'arrivée</span><h2>Direction le contrôle des passeports.</h2></div>
+        <div class="bf-cap" data-from="16.3" data-to="20.6"><span class="k">Leçon 3 · À l'aéroport</span><h2>Votre passeport, s'il vous plaît.</h2></div>
+        <div class="bf-cap" data-from="20.6" data-to="23.8"><span class="k">Après le contrôle</span><h2>Ahmad quitte l'aéroport.</h2></div>
+        <div class="bf-cap" data-from="23.8" data-to="27.6"><span class="k">Leçon 4 · Dans un taxi</span><h2>Bonjour Monsieur, vous êtes libre ?</h2></div>
+        <div class="bf-cap" data-from="27.6" data-to="30.8"><span class="k">Vers l'hôtel</span><h2>Ahmad arrive à l'hôtel.</h2></div>
+        <div class="bf-cap" data-from="30.8" data-to="35.6"><span class="k">Leçon 5 · À l'hôtel</span><h2>J'ai une réservation.</h2></div>
+        <div class="bf-cap" data-from="35.6" data-to="38.8"><span class="k">Dans la rue</span><h2>Une petite pause ?</h2></div>
+        <div class="bf-cap" data-from="38.8" data-to="43.6"><span class="k">Leçon 6 · Dans un café</span><h2>Un café et un croissant, s'il vous plaît.</h2></div>
+        <div class="bf-cap" data-from="43.6" data-to="46.8"><span class="k">Le soir</span><h2>Le soir tombe sur Paris.</h2></div>
+        <div class="bf-cap" data-from="46.8" data-to="51.6"><span class="k">Leçon 7 · Au restaurant</span><h2>Je voudrais le menu, s'il vous plaît.</h2></div>
+        <div class="bf-cap" data-from="51.6" data-to="54.8"><span class="k">Après le dîner</span><h2>On sort se promener.</h2></div>
+        <div class="bf-cap" data-from="54.8" data-to="59.6"><span class="k">Leçon 8 · C'est où ?</span><h2>Excusez-moi, c'est où ?</h2></div>
+        <div class="bf-cap" data-from="59.6" data-to="62.8"><span class="k">Tout droit</span><h2>Noura suit le chemin.</h2></div>
+        <div class="bf-cap" data-from="62.8" data-to="67.6"><span class="k">Leçon 9 · Se déplacer</span><h2>Je prends le bus.</h2></div>
+        <div class="bf-cap" data-from="67.6" data-to="70.8"><span class="k">Au bord de la Seine</span><h2>Voici la tour Eiffel !</h2></div>
+        <div class="bf-cap" data-from="70.8" data-to="75.6"><span class="k">Leçon 10 · Visiter Paris</span><h2>Paris est magnifique !</h2></div>
+        <div class="bf-cap" data-from="75.6" data-to="78.8"><span class="k">Fin de journée</span><h2>Il est temps de réviser.</h2></div>
+        <div class="bf-cap" data-from="78.8" data-to="83.6"><span class="k">Leçon 11 · Activités de révision</span><h2>On révise tout le voyage.</h2></div>
+        <div class="bf-cap" data-from="83.6" data-to="86.8"><span class="k">De retour en classe</span><h2>Le voyage devient un projet.</h2></div>
+        <div class="bf-cap" data-from="86.8" data-to="90.9"><span class="k">Leçon 12 · Projet</span><h2>Ahmad et Noura présentent leur projet.</h2></div>
+      </div>
+      <div class="bf-rail-prog" aria-hidden="true"><i id="bf-prog"></i></div>
+      <div class="bf-stations" id="bf-all-stations"></div>
+      <div class="bf-credit" dir="rtl"><img src="assets/img/logo.webp" alt=""><span>منهج المسارات</span><span><bdi lang="fr" dir="ltr">Préparé par</bdi> / إعداد أ. بروج م. شعيب</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="bf-sims" lang="fr" dir="ltr">
+  <div class="bf-top">
+    <div class="bf-brand"><img src="assets/img/logo.webp" alt=""><div><b>Bonjour La France</b><small>Simulations · une par leçon</small></div></div>
+    <div class="bf-tools">
+      <button class="bf-btn" data-bf-ar type="button" onclick="bfToggleAr(this)" aria-label="Traduction arabe facultative"><span class="gl">ع</span> Traduction</button>
+      <button class="bf-btn" type="button" onclick="bfFlex()">Flex</button>
+      <button class="bf-btn" type="button" onclick="bfBook()">Le manuel</button>
+      <button class="bf-btn" type="button" onclick="bfHome()">Accueil</button>
+    </div>
+  </div>
+  <div class="intro">
+    <div class="kicker" style="font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b88a2e">Galerie</div>
+    <h1>Simulations</h1>
+    <p>Douze scènes à jouer, une pour chaque leçon. Les enregistrements existants du site sont conservés.</p>
+  </div>
+  <div class="bf-grid" id="bf-sim-grid"></div>
+  <div class="bf-credit static" dir="rtl"><img src="assets/img/logo.webp" alt=""><span>منهج المسارات</span><span><bdi lang="fr" dir="ltr">Préparé par</bdi> / إعداد أ. بروج م. شعيب</span></div>
+</div>
+
 <div id="table"><div id="book"><div id="page" class="page"></div></div></div>
 <nav><button class="nv" onclick="prev()" aria-label="الصفحة السابقة"><span aria-hidden="true">›</span><span class="lbl">السابق</span></button><span id="pno"></span><button class="nv pri" onclick="next()" aria-label="الصفحة التالية"><span class="lbl">التالي</span><span aria-hidden="true">‹</span></button></nav>
 <div id="toast"></div>
-<footer class="foot"><div class="credblk"><span class="fl"><b>وزارة التربية</b> · <b>منطقة حولي التعليمية</b> · <b class="sch">ثانوية سلوى - نظام المسارات</b></span><span class="fl">مدير إدارة التوجيه الفني للغة الفرنسية: أ. أنوار عيسى الرضوان | الموجه الفني: أ. وفاء العلي | مديرة المدرسة: أ. شريفة الصقر | إعداد المعلمة: أ. بروج م. شعيب</span></div> <bdi dir="ltr">2026/2027 · السبورة الذكية</bdi></footer>
+<footer class="foot slim"><img src="assets/img/logo.webp" alt="شعار المدرسة"><span>منهج المسارات</span><span class="sep">·</span><span><bdi lang="fr" dir="ltr">Préparé par</bdi> / إعداد أ. بروج م. شعيب</span></footer>
 <script src="assets/js/compat.js?v=7"></script>
 <script src="assets/js/slides.js?v=7"></script>
 <script src="assets/js/audiomap.js?v=7"></script>
 <script src="assets/js/vimg.js?v=7"></script>
 <script src="assets/js/app.js?v=7"></script>
 <script src="assets/js/arcade.js?v=7"></script>
-<script src="assets/js/bookview.js?v=7"></script>
+<script src="assets/js/bookview.js?v=8"></script>
 <script src="assets/js/board.js?v=7"></script>
 <script src="assets/js/menu.js?v=7"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/lesson-scroll.js?v=1"></script>
+<script src="assets/js/redesign.js?v=6"></script>
+<script src="assets/js/bf-audiofix.js?v=4"></script>
+<script src="assets/js/bookhot.js?v=1"></script>
+<script src="assets/js/bf-hotspots.js?v=1"></script>
+<script src="assets/js/bf-shots.js?v=1"></script>
+<script src="assets/js/bf-dlg.js?v=1"></script>
+<script src="assets/js/bf-i18n.js?v=2"></script>
+<script src="assets/vendor/page-flip/page-flip.browser.js"></script>
+<script src="assets/js/bookreader.js?v=5"></script>
 </body>
 </html>

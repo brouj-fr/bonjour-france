@@ -1,5 +1,22 @@
-/* Standalone official-book viewer (pages 16–39). In-lesson book pages stay in شرح الدرس. */
-const BOOKPAGES=[  {n:16,src:'assets/book/l1/p016.webp',lesson:'l1'},
+/* Standalone official-book viewer (pages 1–40, whole PDF). In-lesson book pages stay in شرح الدرس. */
+const BOOKPAGES=[
+  {n:1,src:'assets/book/front/p001.webp',lesson:null,cover:1},
+  {n:0,src:'assets/book/front/blank.webp',lesson:null,blank:1},
+  {n:2,src:'assets/book/front/p002.webp',lesson:null},
+  {n:3,src:'assets/book/front/p003.webp',lesson:null},
+  {n:4,src:'assets/book/front/p004.webp',lesson:null},
+  {n:5,src:'assets/book/front/p005.webp',lesson:null},
+  {n:6,src:'assets/book/front/p006.webp',lesson:null},
+  {n:7,src:'assets/book/front/p007.webp',lesson:null},
+  {n:8,src:'assets/book/front/p008.webp',lesson:null},
+  {n:9,src:'assets/book/front/p009.webp',lesson:null},
+  {n:10,src:'assets/book/front/p010.webp',lesson:null},
+  {n:11,src:'assets/book/front/p011.webp',lesson:null},
+  {n:12,src:'assets/book/front/p012.webp',lesson:null},
+  {n:13,src:'assets/book/front/p013.webp',lesson:null},
+  {n:14,src:'assets/book/front/p014.webp',lesson:null},
+  {n:15,src:'assets/book/front/p015.webp',lesson:null},
+  {n:16,src:'assets/book/l1/p016.webp',lesson:'l1'},
   {n:17,src:'assets/book/l1/p017.webp',lesson:'l1'},
   {n:18,src:'assets/book/l1/p018.webp',lesson:'l1'},
   {n:19,src:'assets/book/l2/p019.webp',lesson:'l2'},
@@ -22,7 +39,8 @@ const BOOKPAGES=[  {n:16,src:'assets/book/l1/p016.webp',lesson:'l1'},
   {n:36,src:'assets/book/l10/p036.webp',lesson:'l10'},
   {n:37,src:'assets/book/l11/p037.webp',lesson:'l11'},
   {n:38,src:'assets/book/l11/p038.webp',lesson:'l11'},
-  {n:39,src:'assets/book/l12/p039.webp',lesson:'l12'}];
+  {n:39,src:'assets/book/l12/p039.webp',lesson:'l12'},
+  {n:40,src:'assets/book/front/p040.webp',lesson:null}];
 let BV=0;
 function bvPaint(){
   const img=document.querySelector('#page .bvimg img, #page .bookfull img');
@@ -68,7 +86,7 @@ function bvBind(){
   const idx=P.findIndex(p=>p.k=='credits');
   const page={k:'bookview',h:`<div class="bview">
     <h2>📖 الكتاب الرسمي · متصفح الكتاب</h2>
-    <p class="note">صفحات كتاب المقرر (ص 16–39). هذه الصفحات نفسها تظهر داخل كل درس في «شرح الدرس». حرّك الصفحة بالأزرار أو بالسحب، واستعمل + و − للتكبير.</p>
+    <p class="note">صفحات كتاب المقرر كاملةً (ص 1–40، من الغلاف إلى المراجع). هذه الصفحات نفسها تظهر داخل كل درس في «شرح الدرس». حرّك الصفحة بالأزرار أو بالسحب، واستعمل + و − للتكبير.</p>
     <div class="sv bookfull">
       <div class="svimg bvimg"><img alt="صفحة الكتاب" decoding="async"></div>
       <div class="svzoom bvzoom"><button type="button" onclick="bvZoom('in')" aria-label="تكبير">+</button><button type="button" onclick="bvZoom('out')" aria-label="تصغير">−</button><button type="button" onclick="bvZoom('reset')" aria-label="إعادة">1:1</button></div>

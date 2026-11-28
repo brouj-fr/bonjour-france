@@ -1,0 +1,165 @@
+/* Bonjour La France — redesigned shell (home, voyage, simulations)
+   Existing lesson/audio/flex/book code is unchanged. */
+:root{
+  --ink:#0c1c34;--navy:#13284a;--gold:#b88a2e;--gold-hi:#d4af55;--cream:#fbf7ee;
+  --fr:LVFr,'Playfair Display',Georgia,serif;--ui:LVAr,Tajawal,system-ui,sans-serif;
+}
+html.bf-gate header,html.bf-gate #table,html.bf-gate nav,html.bf-gate #prog,
+html.bf-gate>footer.foot,
+html.bf-livre header,html.bf-livre #table,html.bf-livre nav,html.bf-livre #prog,
+html.bf-livre>footer.foot,
+html.bf-sims header,html.bf-sims #table,html.bf-sims nav,html.bf-sims #prog,
+html.bf-sims>footer.foot{display:none!important}
+html.bf-gate,html.bf-livre,html.bf-sims{background:var(--ink)}
+#bf-home,#bf-sims{display:none;position:fixed;inset:0;z-index:40;overflow:auto;background:var(--ink);color:var(--cream);font-family:var(--ui);direction:ltr;text-align:left}
+#bf-livre{display:none;position:relative;z-index:40;background:var(--ink);color:var(--cream);font-family:var(--ui);direction:ltr;text-align:left}
+html.bf-gate #bf-home,html.bf-sims #bf-sims{display:block}
+html.bf-livre #bf-livre{display:block}
+html.bf-livre,html.bf-livre body{height:auto!important;max-height:none!important;overflow:auto!important;overflow-x:hidden!important}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+.bf-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 28px;pointer-events:none}
+.bf-top>*{pointer-events:auto}
+.bf-brand{display:flex;align-items:center;gap:12px}
+.bf-brand img{width:44px;height:44px;border-radius:10px;background:var(--cream);padding:3px;object-fit:contain}
+.bf-brand b{display:block;font-family:var(--fr);font-style:italic;font-weight:600;font-size:17px}
+.bf-brand small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi)}
+.bf-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.bf-btn{appearance:none;border:1px solid rgba(212,175,85,.55);background:rgba(12,28,52,.72);color:var(--cream);font-family:var(--ui);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bf-btn:hover,.bf-btn:focus-visible{border-color:var(--gold-hi);background:rgba(19,40,74,.95)}
+.bf-btn.act{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.bf-btn .gl{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px}
+.bf-btn.act .gl{background:var(--ink);color:var(--gold-hi)}
+
+/* HOME */
+#bf-home{background:#071018}
+#bf-home .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;pointer-events:none}
+#bf-home .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,16,32,.62),rgba(8,16,32,.18) 28%,rgba(8,16,32,.2) 48%,rgba(8,16,32,.88) 100%)}
+#bf-home .hero{position:relative;z-index:2;text-align:center;padding:108px 24px 0}
+#bf-home .kicker{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+#bf-home h1{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(36px,6vw,64px);margin:8px 0;color:#fbf7ee!important;text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.8)}
+#bf-home .lead{font-size:18px;opacity:.92;max-width:40em;margin:0 auto}
+#bf-home .doors{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin:36px auto 0;padding:0 28px}
+.bf-door{position:relative;min-height:300px;border-radius:22px;overflow:hidden;border:1px solid rgba(212,175,85,.4);box-shadow:0 22px 50px rgba(0,0,0,.45);cursor:pointer;color:inherit;text-align:left;display:block;background:none}
+.bf-door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf-door .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,52,.05) 30%,rgba(12,28,52,.86) 100%)}
+.bf-door .lab{position:absolute;left:22px;right:22px;bottom:20px}
+.bf-door .lab i{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:4px}
+.bf-door .lab b{display:block;font-family:var(--fr);font-style:italic;font-weight:600;font-size:clamp(28px,4vw,36px);line-height:1.05}
+.bf-door .lab p{margin-top:6px;font-size:15px;opacity:.95;max-width:36ch}
+#bf-home .foot{position:relative;z-index:2;margin-top:40px;padding:22px 28px 28px;display:grid;grid-template-columns:1.1fr 1.4fr;gap:18px;background:linear-gradient(180deg,transparent,rgba(8,16,32,.65))}
+.bf-man{display:flex;align-items:center;gap:14px;background:rgba(12,28,52,.72);border:1px solid rgba(212,175,85,.45);border-radius:16px;padding:10px 14px;cursor:pointer;color:inherit;text-align:left}
+.bf-man img{width:64px;height:82px;object-fit:cover;border-radius:6px;background:#fff;flex:none}
+.bf-man b{display:block;font-family:var(--fr);font-style:italic;font-size:18px}
+.bf-man small{display:block;color:var(--gold-hi);font-size:12px;margin-top:2px}
+.bf-cred{font-size:13px;line-height:1.7;opacity:.95;direction:rtl;text-align:right;font-family:LVAr,Tajawal,system-ui,sans-serif}
+.bf-cred b{color:var(--gold-hi)}
+.bf-about{grid-column:1/-1;font-size:12px;opacity:.8;display:flex;flex-wrap:wrap;gap:8px 18px}
+.bf-about button{background:none;border:0;color:var(--gold-hi);font-weight:700;cursor:pointer;font-family:var(--ui);padding:0}
+
+/* LIVRE film */
+#bf-track{height:1700vh;position:relative;display:block}
+#bf-pin{position:fixed;inset:0;height:100vh;height:100svh;overflow:hidden;background:#000;z-index:41}
+#bf-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#bf-grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(8,16,32,.45) 100%),linear-gradient(180deg,rgba(12,28,52,.35),transparent 18%,transparent 60%,rgba(12,28,52,.78))}
+#bf-livre .bf-top{position:absolute}
+.bf-hint{font-weight:700;font-size:13px;color:var(--gold-hi);letter-spacing:.04em;transition:opacity .4s}
+.bf-caps{position:absolute;left:20px;right:20px;bottom:88px;display:grid;justify-items:center;pointer-events:none}
+.bf-cap{grid-area:1/1;text-align:center;max-width:780px;opacity:0;visibility:hidden}
+.bf-cap.on{opacity:1;visibility:visible}
+.bf-cap .k{display:block;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:8px}
+.bf-cap h2{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(24px,4vw,46px);line-height:1.18;color:#fbf7ee!important;text-shadow:0 3px 20px rgba(0,0,0,.85);margin:0}
+.bf-station{position:absolute;right:28px;top:88px;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:99px;background:rgba(12,28,52,.86);border:1px solid rgba(212,175,85,.75);color:var(--cream);text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.4);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .4s,transform .4s,visibility .4s;cursor:pointer;font-family:var(--ui);text-align:left}
+.bf-station.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.bf-station .num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:var(--fr);font-weight:600;font-size:20px}
+.bf-station small{display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
+.bf-station b{display:block;font-family:var(--fr);font-style:italic;font-size:18px}
+.bf-station em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--gold-hi);margin-top:2px}
+.bf-rail-prog{position:absolute;left:24px;right:24px;bottom:58px;height:3px;background:rgba(251,247,238,.2);border-radius:99px;overflow:hidden}
+.bf-rail-prog>i{display:block;height:100%;width:0;background:var(--gold)}
+.bf-stations{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.bf-stations button{appearance:none;border:1px solid rgba(251,247,238,.2);background:rgba(12,28,52,.55);color:var(--cream);border-radius:99px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--ui)}
+.bf-stations button:hover,.bf-stations button:focus-visible{border-color:var(--gold-hi);color:var(--gold-hi)}
+
+/* SIMS */
+#bf-sims{background:var(--cream);color:var(--ink)}
+#bf-sims .bf-top{position:relative;background:var(--navy);color:var(--cream)}
+#bf-sims .bf-brand small{color:var(--gold-hi)}
+#bf-sims h1{font-family:var(--fr);font-style:italic;font-size:42px;margin:8px 0 4px;color:var(--navy)}
+#bf-sims .intro{padding:24px 32px 8px}
+#bf-sims .intro p{color:#5a4e3a}
+.bf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:12px 32px 40px}
+.bf-scard{position:relative;border-radius:16px;overflow:hidden;min-height:200px;border:1px solid #e0d4c0;cursor:pointer;background:#d9d0c0;color:#fff;text-align:left;padding:0}
+.bf-scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf-scard .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,28,52,.9) 100%)}
+.bf-scard .lab{position:absolute;left:12px;right:12px;bottom:12px}
+.bf-scard i{display:block;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
+.bf-scard b{display:block;font-family:var(--fr);font-style:italic;font-size:18px}
+
+/* Lesson pages: clearer steps, keep existing features */
+html.bf-app .lh{font-size:1.05em}
+html.bf-app .cards{display:flex;flex-wrap:wrap;gap:12px}
+html.bf-app .card{min-width:140px}
+html.bf-app .card img,html.bf-app .cards img{max-width:100%;height:auto;border-radius:10px}
+html.bf-app .ctrl button,html.bf-app .svall{font-weight:700}
+
+@media (max-width:800px){
+  #bf-home .doors{grid-template-columns:1fr;padding:0 16px}
+  .bf-door{min-height:200px}
+  #bf-home .foot{grid-template-columns:1fr;padding:18px 16px 24px}
+  .bf-station{left:14px;right:14px;top:74px;border-radius:22px}
+  #bf-home .hero{padding-top:92px}
+  .bf-top{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bf-hint{display:none}
+}
+/* slim per-page credit: logo + منهج المسارات + Préparé par (names/approvals only on home & about) */
+.bf-credit{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:rgba(12,28,52,.72);color:#e9edf5;font:600 12px LVAr,Tajawal,sans-serif;white-space:nowrap;backdrop-filter:blur(6px)}
+.bf-credit img{width:18px;height:18px;border-radius:5px;background:#fff;padding:1px}
+.bf-credit.static{position:relative;left:auto;bottom:auto;transform:none;margin:26px auto 18px;width:max-content;max-width:94vw}
+@media (max-width:640px){.bf-credit{font-size:10.5px;gap:6px;bottom:6px}}
+#bf-livre .bf-credit{left:16px;right:auto;transform:none;top:auto;bottom:64px}
+/* Optional Arabic translation (ع toggle) + Arabic shaping safety */
+.bf-tr{display:none;font-family:LVAr,Tajawal,'Segoe UI',sans-serif!important;font-style:normal!important;font-weight:600;direction:rtl;unicode-bidi:isolate;letter-spacing:0!important;text-transform:none!important;font-size:.72em;line-height:1.5;opacity:.92;margin-top:2px}
+body.showAr .bf-tr{display:block}
+body.showAr button .bf-tr,body.showAr .bf-btn .bf-tr,body.showAr #bf-reader .br-bar .bf-tr,body.showAr .ls-rail .bf-tr,body.showAr .ls-btn .bf-tr{display:inline-block;margin:0 6px 0 0;font-size:.8em}
+body.showAr #bf-reader .br-bar button{height:auto;min-height:48px;flex-wrap:wrap}
+h1 .bf-tr,h2 .bf-tr{font-size:.38em;font-weight:700;opacity:.85}
+:lang(ar),[dir="rtl"],bdi{letter-spacing:0!important;text-transform:none!important}
+bdi[lang="ar"]{font-family:LVAr,Tajawal,'Segoe UI',sans-serif}
+footer.foot,.bf-credit,#bf-home .foot{letter-spacing:0!important}
+.ls-head .bf-tr,.ls-hero .bf-tr,.ls-final .bf-tr,#bf-home .bf-tr,#bf-livre .bf-cap .bf-tr{text-align:inherit}.ls-head h2 .bf-tr{text-align:left}
+
+/* ===== Explication: book page hotspots ===== */
+.svtxt .svl{display:none!important}
+.bfhint{font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#6b7a99;opacity:.9;padding:2px 4px}
+.bfhl{position:absolute;pointer-events:none;border-radius:6px;background:rgba(245,185,51,.0);box-shadow:0 0 0 0 rgba(245,185,51,0);opacity:0;transition:opacity .18s ease;z-index:3;mix-blend-mode:multiply}
+.bfhl.on{opacity:1}
+.bfhl.hov{background:rgba(245,185,51,.22)}
+.bfhl.play{background:rgba(245,185,51,.5);box-shadow:0 0 0 2px rgba(224,150,20,.85)}
+
+/* ===== Dialogue: speech bubble ON the picture + shot cutaways ===== */
+html .stage{position:relative!important}
+html .stage .bubble{position:absolute!important;top:5%!important;bottom:auto!important;right:auto!important;margin:0!important;width:max-content!important;max-width:min(66%,560px)!important;min-height:0!important;
+  padding:8px 14px!important;font-size:clamp(13px,1.5vw,19px)!important;line-height:1.35!important;opacity:0;transform:translateY(-8px) scale(.96)!important;transition:opacity .25s,transform .25s!important;z-index:6;pointer-events:none;
+  background:rgba(255,253,246,.96)!important;border:2.5px solid #14213d!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(10,20,40,.35)!important}
+html .stage .bubble.show{opacity:1;transform:none!important}
+html .stage .bubble:after{display:block!important;content:'';position:absolute;bottom:-9px;left:var(--tail,50%);width:16px;height:16px;background:rgba(255,253,246,.98);border:2.5px solid #14213d;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+html .stage .bubble:before{display:none!important}
+html .stage .bubble b{font-size:.62em!important}
+@media(max-width:600px){html .stage .bubble{max-width:90%!important;font-size:12.5px!important;padding:6px 10px!important}}
+.cscene .bfk{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none;z-index:1}
+.cscene .bfk.on{opacity:1}
+.cscene .bfk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.cscene .bfk img.kbA{animation:bfkA 9s ease-out forwards}.cscene .bfk img.kbB{animation:bfkB 9s ease-out forwards}
+@keyframes bfkA{from{transform:scale(1.04)}to{transform:scale(1.2) translate(-1.5%,-1%)}}
+@keyframes bfkB{from{transform:scale(1.2) translate(1.5%,0)}to{transform:scale(1.05)}}
+.cscene.alt .who{opacity:0;transition:opacity .2s}.cscene .who{z-index:2}
+@media(prefers-reduced-motion:reduce){.cscene .bfk img.kbA,.cscene .bfk img.kbB{animation:none}}
+
+/* simulations: slim close button instead of a title bar covering the scene */
+#imSim .imbar{position:absolute;top:8px;right:10px;left:auto;z-index:50;background:transparent!important;padding:0!important}
+#imSim .imbar b{display:none}
+#imSim .imbar button{min-height:34px!important;min-width:0!important;padding:4px 14px!important;font-size:14px;border-radius:10px!important;box-shadow:0 4px 14px rgba(0,0,0,.3)}
