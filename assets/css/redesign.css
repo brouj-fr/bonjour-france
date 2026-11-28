@@ -299,3 +299,17 @@ html.bf-simple-film .bf-livre-end{display:flex;position:relative;left:auto;right
   html.bf-lscroll #table,html.bf-app #table{inset:118px 0 56px!important}
   footer.foot.slim{flex-wrap:wrap;white-space:normal;max-width:100%;padding:6px 10px;box-sizing:border-box}
 }
+
+/* ===== Phone: one slim header row (added) ===== */
+@media (max-width:640px){
+  html header,html.bf-app header,html.bf-lscroll header{height:46px!important;padding:3px 6px!important;flex-wrap:nowrap!important;row-gap:0!important;gap:4px;overflow:visible}
+  html header .brand{width:auto!important;flex:0 0 auto;margin:0!important;min-width:0}
+  html header .brand .t,html header .t{display:none!important}
+  html header .brand .mark{width:30px;height:30px;font-size:13px}
+  html header .tools{width:auto!important;flex:1 1 auto;min-width:0;justify-content:flex-end;gap:3px;overflow-x:auto;scrollbar-width:none}
+  html header .tools::-webkit-scrollbar{display:none}
+  html header .ib,html header .vwrap,html header #stars{height:34px!important;min-width:34px!important;padding:0 6px!important;flex:0 0 auto}
+  html header select{max-width:60px}
+  body{padding-bottom:0}
+  html>footer.foot,footer.foot.slim{font-size:11px}
+}
