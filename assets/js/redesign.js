@@ -96,7 +96,8 @@
     });
   }
   function simpleFilm(){
-    return matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* never replace the scroll journey with a plain video: reduced-motion only softens (no Lenis smoothing), scrolling still scrubs */
+    return false;
   }
   function lowPower(){
     return !!(navigator.connection && navigator.connection.saveData)
@@ -115,6 +116,8 @@
         filmBlob=URL.createObjectURL(b);
         if(video.getAttribute('data-src')===src){ video.src=filmBlob; video.load(); }
       }).catch(function(){ video.src=src; video.load(); });
+      /* watchdog: if the blob never becomes seekable (iOS memory, slow net), fall back to the direct file URL */
+      setTimeout(function(){ if(video.readyState<2 && video.getAttribute('data-src')===src){ video.src=src; video.load(); } }, 12000);
       return;
     }
     video.src=src; video.load();
